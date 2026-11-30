@@ -7,7 +7,7 @@ if (!fs.existsSync(publicDir)) {
 }
 
 // Copy essential assets to publicDir so Vite includes them in dist/
-const filesToSync = ['CNAME', 'logo.png', 'stats.json'];
+const filesToSync = ['CNAME', 'logo.png', 'logo-dark.png', 'stats.json'];
 for (const file of filesToSync) {
   if (fs.existsSync(file)) {
     fs.copyFileSync(file, path.join(publicDir, file));

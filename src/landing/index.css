@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Switzer', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Switzer', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --saas-light: #f6f6f9;
+    --obsidian: #07070a;
+    --orchid: #e9d5ff;
+    --violet: #9333ea;
+    --ease-grail: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html, body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #07070a;
+    color: #ffffff;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Fine studio matte noise to prevent gradient banding (zero grid boxes) */
+.bg-matte-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* Chameleon floating pill themes */
+.chameleon-pill {
+  --pill-body: rgba(14, 14, 18, 0.78);
+  --pill-border: rgba(255, 255, 255, 0.12);
+  --pill-ink: #ffffff;
+  --pill-btn-bg: rgba(255, 255, 255, 0.12);
+  --pill-btn-fg: #ffffff;
+  transition: background-color 0.45s var(--ease-grail),
+              border-color 0.45s var(--ease-grail),
+              color 0.45s var(--ease-grail);
+}
+
+.chameleon-pill[data-tone="light"] {
+  --pill-body: rgba(255, 255, 255, 0.88);
+  --pill-border: rgba(9, 9, 11, 0.1);
+  --pill-ink: #09090b;
+  --pill-btn-bg: #09090b;
+  --pill-btn-fg: #ffffff;
+}
+
+.chameleon-pill[data-tone="orchid"] {
+  --pill-body: rgba(247, 244, 255, 0.84);
+  --pill-border: rgba(88, 28, 135, 0.16);
+  --pill-ink: #120c1c;
+  --pill-btn-bg: #120c1c;
+  --pill-btn-fg: #f3e8ff;
+}
+
+/* Scroll-scrubbed Voice split column lines */
+.voice-col-l span,
+.voice-col-r span {
+  display: block;
+  opacity: var(--r, 0);
+  transform: translateY(calc((1 - var(--r, 0)) * 0.55em));
+  will-change: opacity, transform;
+}
+.voice-col-l span:nth-child(1),
+.voice-col-r span:nth-child(1) {
+  --r: clamp(0, calc((var(--vreveal, 0) - 0.05) / 0.28), 1);
+}
+.voice-col-l span:nth-child(2),
+.voice-col-r span:nth-child(2) {
+  --r: clamp(0, calc((var(--vreveal, 0) - 0.22) / 0.28), 1);
+}
+.voice-col-l span:nth-child(3),
+.voice-col-r span:nth-child(3) {
+  --r: clamp(0, calc((var(--vreveal, 0) - 0.38) / 0.28), 1);
+}
+
+.voice-body {
+  --rb: clamp(0, calc((var(--vreveal, 0) - 0.35) / 0.45), 1);
+  opacity: var(--rb);
+  transform: translateY(calc((1 - var(--rb)) * 22px));
+}
+
+/* Masked line-rise animation */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0.02em;
+  margin: -0.08em -0.02em;
+}
+.line-rise {
+  display: block;
+  transform: translateY(112%);
+  transition: transform 0.85s var(--ease-grail);
+}
+.in-view .line-rise {
+  transform: translateY(0);
+}
+
+/* Plan tile radial glow hover */
+.warp-tile {
+  position: relative;
+  overflow: hidden;
+}
+.warp-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(192, 132, 252, 0.18) 0%,
+    rgba(225, 29, 72, 0.08) 42%,
+    transparent 70%
+  );
+  opacity: var(--hover, 0);
+  transition: opacity 0.35s var(--ease-grail);
+  pointer-events: none;
+}
+.warp-tile:hover {
+  --hover: 1;
+}
+
+/* Progressive 2-layer backdrop blur horizon shader */
+.wheel-blur-1 {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  mask-image: linear-gradient(transparent 0%, #000 42% 100%);
+  -webkit-mask-image: linear-gradient(transparent 0%, #000 42% 100%);
+}
+.wheel-blur-2 {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  mask-image: linear-gradient(transparent 28%, #000 72%);
+  -webkit-mask-image: linear-gradient(transparent 28%, #000 72%);
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes spin-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shock-ring {
+  0% { transform: scale(0.75); opacity: 0.75; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+@keyframes spline-flow {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+.atlas-spline-pulse {
+  stroke-dasharray: 16 224;
+  animation: spline-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-rise,
+  .voice-col-l span,
+  .voice-col-r span,
+  .voice-body {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Clean hidden/dark scrollbars so Windows never injects jarring white scrollbar chrome in dark panels */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.dark-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.dark-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
