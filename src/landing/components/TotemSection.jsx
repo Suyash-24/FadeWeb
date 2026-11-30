@@ -381,23 +381,24 @@ export default function TotemSection() {
           }}
         />
 
-        {/* ── Giant ghost word ─────────────────────────────────── */}
+        {/* ── Giant backdrop word ──────────────────────────────── */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center select-none overflow-hidden"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center -translate-y-[14%] sm:translate-y-0 select-none overflow-hidden px-3"
           style={{ zIndex: 2 }}
         >
           <span
             ref={wordRef}
-            className="will-change-transform block"
+            className="will-change-transform block text-center"
             style={{
               fontFamily: '"Plus Jakarta Sans", "Switzer", sans-serif',
               fontWeight: 900,
-              fontSize: 'clamp(5.5rem, 18vw, 18rem)',
-              letterSpacing: '-0.06em',
+              fontSize: 'clamp(3.1rem, 15.5vw, 16.5rem)',
+              letterSpacing: '-0.055em',
               lineHeight: 1,
-              color: 'transparent',
-              WebkitTextStroke: '1px rgba(255,255,255,0.065)',
+              color: 'rgba(255,255,255,0.06)',
+              WebkitTextStroke: '1.5px rgba(255,255,255,0.22)',
+              textShadow: '0 0 48px rgba(225,29,72,0.16)',
               whiteSpace: 'nowrap',
               transition: 'transform 0.08s linear',
             }}
@@ -408,16 +409,16 @@ export default function TotemSection() {
 
         {/* ── Top-left chapter tag ─────────────────────────────── */}
         <div className="absolute top-6 sm:top-8 left-6 sm:left-10 z-20 flex items-center gap-3">
-          <span className="font-mono-tech text-[11px] text-zinc-600 uppercase tracking-widest">
+          <span className="font-mono-tech text-[11px] text-zinc-400 uppercase tracking-widest">
             02 / Core Architecture
           </span>
         </div>
 
         {/* ── Top-right live counter + module name ─────────────── */}
         <div className="absolute top-6 sm:top-8 right-6 sm:right-10 z-20 flex items-center gap-3">
-          <span ref={numRef} className="font-mono-tech text-[11px] text-zinc-600">01</span>
+          <span ref={numRef} className="font-mono-tech text-[11px] text-zinc-400">01</span>
           <span className="w-px h-3 bg-zinc-700" />
-          <span ref={subRef} className="font-mono-tech text-[11px] text-zinc-500">Antinuke Guard</span>
+          <span ref={subRef} className="font-mono-tech text-[11px] text-zinc-300">Antinuke Guard</span>
         </div>
 
         {/* ── LEFT FOREGROUND: Title + Headline + Desc ─────────── */}
@@ -437,7 +438,7 @@ export default function TotemSection() {
             <span className="w-4 h-px bg-white/15" />
             <span
               ref={cmdRef}
-              className="font-mono-tech text-[10px] px-2 py-0.5 border border-white/10 rounded text-zinc-500"
+              className="font-mono-tech text-[10px] px-2 py-0.5 border border-white/20 rounded text-zinc-300"
             >
               f!antinuke
             </span>
@@ -486,7 +487,7 @@ export default function TotemSection() {
             style={{
               fontFamily: '"Plus Jakarta Sans", "Switzer", sans-serif',
               fontWeight: 900,
-              fontSize: 'clamp(4.5rem, 10vw, 9rem)',
+              fontSize: 'clamp(2.85rem, 10vw, 9rem)',
               letterSpacing: '-0.06em',
               lineHeight: 1,
               color: '#fff',
@@ -497,7 +498,7 @@ export default function TotemSection() {
           </div>
           <div
             ref={metricLabelRef}
-            className="font-mono-tech text-[10px] text-zinc-600 tracking-[0.18em] uppercase mt-2"
+            className="font-mono-tech text-[10px] text-zinc-400 tracking-[0.18em] uppercase mt-2"
           >
             INTERCEPT LATENCY
           </div>
@@ -510,7 +511,7 @@ export default function TotemSection() {
         >
           {CHAPTERS.map((ch, i) => (
             <span
-              key={ch.id}
+              key={ch.num}
               ref={(el) => { dotsRef.current[i] = el; }}
               className="block h-[2px] rounded-full"
               style={{
