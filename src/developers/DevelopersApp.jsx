@@ -10,6 +10,7 @@ const NAV_LINKS = [
   // { label: 'Pricing', href: '/#plans' },
   { label: 'FAQ', href: 'faq' },
   { label: 'Docs', href: 'docs' },
+  { label: 'Embed', href: 'embed' },
   { label: 'Team', href: 'developers', active: true },
 ];
 
@@ -52,7 +53,7 @@ function SplitNavbar() {
 
   return (
     <header className="fixed inset-x-0 bottom-5 sm:top-5 sm:bottom-auto z-50 px-3 sm:px-6 pointer-events-none">
-      <div className="mx-auto max-w-[40rem] pointer-events-auto">
+      <div className="mx-auto max-w-[44rem] pointer-events-auto">
         <div className="relative rounded-full border border-white/[0.14] bg-[#0c0c12]/86 text-white backdrop-blur-xl shadow-[0_18px_48px_rgba(0,0,0,0.45)]">
           <div className="flex items-center justify-between gap-2 px-3 py-1.5 sm:px-4">
             <a

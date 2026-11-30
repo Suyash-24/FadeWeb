@@ -289,6 +289,11 @@ export default function ClosingRaysFooter({ servers = 104, commands = 370, laten
                     </a>
                   </li>
                   <li>
+                    <a href="embed" className="hover:text-[#fda4af] transition-colors">
+                      Embed Studio
+                    </a>
+                  </li>
+                  <li>
                     <a href="faq" className="hover:text-[#fda4af] transition-colors">
                       FAQ
                     </a>

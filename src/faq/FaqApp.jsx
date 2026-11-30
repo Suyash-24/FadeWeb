@@ -29,6 +29,7 @@ const NAV_LINKS = [
   // { label: 'Pricing', href: '/#plans' },
   { label: 'FAQ', href: 'faq', active: true },
   { label: 'Docs', href: 'docs' },
+  { label: 'Embed', href: 'embed' },
   { label: 'Team', href: 'developers' },
 ];
 
@@ -106,7 +107,7 @@ function FaqNavbar({ tone = 'dark' }) {
 
   return (
     <header className="fixed inset-x-0 bottom-5 sm:top-5 sm:bottom-auto z-50 px-3 sm:px-6 pointer-events-none">
-      <div className="mx-auto max-w-[42rem] pointer-events-auto">
+      <div className="mx-auto max-w-[44rem] pointer-events-auto">
         <div
           data-tone={tone}
           className="chameleon-pill relative rounded-full border backdrop-blur-xl shadow-[0_14px_40px_rgba(0,0,0,0.22)]"

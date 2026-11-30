@@ -1,0 +1,1502 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Menu,
+  Plus,
+  Redo2,
+  RotateCcw,
+  Share2,
+  Trash2,
+  Undo2,
+  Upload,
+  X,
+} from 'lucide-react';
+import DiscordPreview from './DiscordPreview';
+import {
+  COLOR_SWATCHES,
+  COMMAND_TARGETS,
+  DISCORD_LIMITS,
+  EMBED_PRESETS,
+  INVITE_URL,
+  SCRIPT_VARIABLES,
+  SUPPORT_URL,
+} from './data';
+import {
+  buildBotCommand,
+  buildDiscordJson,
+  countEmbedTotalChars,
+  createDefaultState,
+  decodeStateFromHash,
+  encodeStateToHash,
+  makeId,
+  normalizeHexColor,
+  parseAnyInputToState,
+  serializeToFadeScript,
+} from './scriptCodec';
+
+const NAV_LINKS = [
+  { label: 'Commands', href: 'commands' },
+  { label: 'FAQ', href: 'faq' },
+  { label: 'Docs', href: 'docs' },
+  { label: 'Embed', href: 'embed', active: true },
+  { label: 'Team', href: 'developers' },
+];
+
+const EDITOR_TABS = [
+  { id: 'message', label: 'Message' },
+  { id: 'author', label: 'Author & Footer' },
+  { id: 'fields', label: 'Fields' },
+  { id: 'media', label: 'Images' },
+  { id: 'buttons', label: 'Buttons' },
+  { id: 'vars', label: 'Variables' },
+];
+
+const SOFT_ELEVATION =
+  'shadow-[0_4px_10px_rgba(170,169,193,0.10),0_18px_24px_rgba(170,169,193,0.08)]';
+
+function copyText(text, onSuccess) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      onSuccess?.();
+    } catch {
+      // ignore clipboard errors
+    }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => onSuccess?.(), fallback);
+  } else {
+    fallback();
+  }
+}
+
+/* Kerny-inspired adaptive floating pill navbar */
+function StudioNavbar() {
+  const [open, setOpen] = useState(false);
+  const [overDark, setOverDark] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const darkEl = document.getElementById('studio-dark-section');
+      if (!darkEl) return;
+      const rect = darkEl.getBoundingClientRect();
+      setOverDark(rect.top < 72);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const html = document.documentElement;
+    const prev = html.style.overflow;
+    html.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = prev;
+    };
+  }, [open]);
+
+  return (
+    <header className="fixed inset-x-0 bottom-5 sm:top-6 sm:bottom-auto z-50 px-3 sm:px-6 pointer-events-none">
+      <div className="mx-auto max-w-[44rem] pointer-events-auto">
+        <div
+          className={`relative rounded-full border backdrop-blur-xl transition-all duration-300 ${
+            overDark
+              ? 'border-white/12 bg-[#26272d]/92 text-white shadow-[0_18px_36px_rgba(17,19,29,0.28)]'
+              : 'border-[#eff0f4] bg-white/92 text-[#111111] shadow-[0_4px_10px_rgba(170,169,193,0.10),0_18px_24px_rgba(170,169,193,0.10)]'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 px-3 py-1.5 sm:px-4">
+            <a
+              href="/"
+              aria-label="fade home"
+              className="group inline-flex items-center gap-2 pl-1.5 pr-2 py-1 rounded-full"
+            >
+              <img
+                src={overDark ? 'logo-dark.png' : 'logo.png'}
+                alt=""
+                className="h-5 w-5 object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="text-[15.5px] font-semibold tracking-[-0.03em]">fade</span>
+            </a>
+
+            <nav aria-label="Main navigation" className="hidden sm:flex items-center gap-0.5">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-current={item.active ? 'page' : undefined}
+                  className={`relative px-3 py-1.5 rounded-full text-[13.5px] transition-colors ${
+                    item.active
+                      ? overDark
+                        ? 'text-white font-semibold'
+                        : 'text-[#111111] font-semibold'
+                      : overDark
+                        ? 'text-white/70 hover:text-white'
+                        : 'text-[#5b5b74] hover:text-[#111111]'
+                  }`}
+                >
+                  {item.label}
+                  {item.active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-[#e11d48]"
+                    />
+                  )}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-1.5">
+              <a
+                href={INVITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-[13px] font-medium tracking-[-0.015em] transition-transform hover:scale-[1.03] ${
+                  overDark ? 'bg-white text-[#111111]' : 'bg-[#111111] text-white'
+                }`}
+              >
+                <span>Invite</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-label={open ? 'Close menu' : 'Open menu'}
+                aria-expanded={open}
+                className={`inline-flex sm:hidden h-8 w-8 items-center justify-center rounded-full border cursor-pointer ${
+                  overDark ? 'border-white/15' : 'border-[#eff0f4]'
+                }`}
+              >
+                {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ duration: 0.2 }}
+                className={`absolute inset-x-0 bottom-14 rounded-3xl border p-3 backdrop-blur-2xl shadow-2xl sm:hidden ${
+                  overDark
+                    ? 'border-white/12 bg-[#26272d] text-white'
+                    : 'border-[#eff0f4] bg-white text-[#111111]'
+                }`}
+              >
+                <div className="flex flex-col gap-1">
+                  {NAV_LINKS.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between rounded-2xl px-4 py-2.5 text-[15px] font-medium hover:bg-black/5"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="h-4 w-4 opacity-45" />
+                    </a>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function StudioInput({ label, value, onChange, placeholder, maxLen, quickAction }) {
+  return (
+    <div>
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <label className="text-[12.5px] font-medium text-[#111111]">{label}</label>
+        <div className="flex items-center gap-2">
+          {quickAction}
+          {maxLen && (
+            <span
+              className={`text-[11px] tabular-nums ${
+                (value || '').length > maxLen ? 'text-[#e11d48]' : 'text-[#5b5b74]'
+              }`}
+            >
+              {(value || '').length}/{maxLen}
+            </span>
+          )}
+        </div>
+      </div>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        maxLength={maxLen ? maxLen + 50 : undefined}
+        className="w-full rounded-xl border border-[#ebecf2] bg-[#f7f7fa] px-3.5 py-2.5 text-[13.5px] text-[#111111] placeholder:text-[#8b8ba1] outline-none transition-all focus:border-[#e11d48]/45 focus:bg-white focus:ring-4 focus:ring-[#e11d48]/8"
+      />
+    </div>
+  );
+}
+
+const DRAFT_STORAGE_KEY = 'fade-embed-studio-drafts-v1';
+
+function buildDefaultDraftMap() {
+  const map = {};
+  for (const preset of EMBED_PRESETS) {
+    map[preset.id] = structuredClone(preset.state);
+  }
+  return map;
+}
+
+function loadInitialStudioData() {
+  const defaults = buildDefaultDraftMap();
+  let saved = defaults;
+  let initialActiveId = EMBED_PRESETS[0].id;
+
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    if (raw && raw.length < 200000) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        if (parsed.drafts && typeof parsed.drafts === 'object') {
+          for (const preset of EMBED_PRESETS) {
+            const candidate = parsed.drafts[preset.id];
+            if (candidate && typeof candidate === 'object') {
+              saved[preset.id] = {
+                ...createDefaultState(),
+                ...candidate,
+                fields: Array.isArray(candidate.fields) ? candidate.fields : [],
+                buttons: Array.isArray(candidate.buttons) ? candidate.buttons : [],
+              };
+            }
+          }
+        }
+        if (typeof parsed.activePresetId === 'string' && saved[parsed.activePresetId]) {
+          initialActiveId = parsed.activePresetId;
+        }
+      }
+    }
+  } catch {
+    // ignore malformed localStorage state
+  }
+
+  const fromHash = decodeStateFromHash(window.location.hash);
+  if (fromHash) {
+    saved[initialActiveId] = fromHash;
+  }
+
+  return { drafts: saved, activePresetId: initialActiveId };
+}
+
+export default function EmbedApp() {
+  const initialStudio = useMemo(() => loadInitialStudioData(), []);
+
+  const [draftsByPreset, setDraftsByPreset] = useState(initialStudio.drafts);
+  const [activePresetId, setActivePresetId] = useState(initialStudio.activePresetId);
+  const [activeTab, setActiveTab] = useState('message');
+  const [history, setHistory] = useState({ past: [], future: [] });
+
+  const state = useMemo(
+    () => draftsByPreset[activePresetId] || createDefaultState(),
+    [draftsByPreset, activePresetId]
+  );
+
+  const [codeTab, setCodeTab] = useState('script'); // 'script' | 'command' | 'json'
+  const [cmdTarget, setCmdTarget] = useState('ce');
+  const [cmdChannel, setCmdChannel] = useState('#general');
+  const [cmdWebhook, setCmdWebhook] = useState('announcements');
+
+  const [resolveVars, setResolveVars] = useState(true);
+  const [sampleCtx, setSampleCtx] = useState({
+    username: 'billy',
+    displayName: 'Billy',
+    userId: '115794102948512',
+    server: 'Fade Headquarters',
+    count: '1402',
+    channel: 'welcome',
+  });
+
+  const [importOpen, setImportOpen] = useState(false);
+  const [importText, setImportText] = useState('');
+  const [importError, setImportError] = useState('');
+
+  const [toastMsg, setToastMsg] = useState('');
+  const toastTimer = useRef(null);
+  const descRef = useRef(null);
+  const historyDebounce = useRef(null);
+  const pendingPrev = useRef(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        JSON.stringify({ activePresetId, drafts: draftsByPreset })
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [activePresetId, draftsByPreset]);
+
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToastMsg(''), 2200);
+  }, []);
+
+  const commitState = useCallback(
+    (updater, immediateHistory = false) => {
+      setDraftsByPreset((prevMap) => {
+        const prev = prevMap[activePresetId] || createDefaultState();
+        const next = typeof updater === 'function' ? updater(prev) : updater;
+        if (immediateHistory) {
+          if (historyDebounce.current) {
+            clearTimeout(historyDebounce.current);
+            historyDebounce.current = null;
+          }
+          pendingPrev.current = null;
+          setHistory((h) => ({
+            past: [...h.past.slice(-39), { slot: activePresetId, state: prev }],
+            future: [],
+          }));
+        } else {
+          if (!pendingPrev.current || pendingPrev.current.slot !== activePresetId) {
+            pendingPrev.current = { slot: activePresetId, state: prev };
+          }
+          if (historyDebounce.current) clearTimeout(historyDebounce.current);
+          historyDebounce.current = setTimeout(() => {
+            const snapshot = pendingPrev.current;
+            pendingPrev.current = null;
+            if (snapshot) {
+              setHistory((h) => ({
+                past: [...h.past.slice(-39), snapshot],
+                future: [],
+              }));
+            }
+          }, 450);
+        }
+        return { ...prevMap, [activePresetId]: next };
+      });
+    },
+    [activePresetId]
+  );
+
+  const undo = () => {
+    if (!history.past.length) return;
+    const entry = history.past[history.past.length - 1];
+    const targetSlot = entry.slot;
+    const currentSnapshot = draftsByPreset[targetSlot] || createDefaultState();
+    setHistory((h) => ({
+      past: h.past.slice(0, -1),
+      future: [{ slot: targetSlot, state: currentSnapshot }, ...h.future.slice(0, 39)],
+    }));
+    setDraftsByPreset((prev) => ({ ...prev, [targetSlot]: entry.state }));
+    setActivePresetId(targetSlot);
+  };
+
+  const redo = () => {
+    if (!history.future.length) return;
+    const entry = history.future[0];
+    const targetSlot = entry.slot;
+    const currentSnapshot = draftsByPreset[targetSlot] || createDefaultState();
+    setHistory((h) => ({
+      past: [...h.past.slice(-39), { slot: targetSlot, state: currentSnapshot }],
+      future: h.future.slice(1),
+    }));
+    setDraftsByPreset((prev) => ({ ...prev, [targetSlot]: entry.state }));
+    setActivePresetId(targetSlot);
+  };
+
+  const scriptOutput = useMemo(() => serializeToFadeScript(state), [state]);
+  const commandOutput = useMemo(
+    () => buildBotCommand(state, cmdTarget, { channel: cmdChannel, webhookName: cmdWebhook }),
+    [state, cmdTarget, cmdChannel, cmdWebhook]
+  );
+  const jsonOutput = useMemo(() => buildDiscordJson(state), [state]);
+  const totalEmbedChars = useMemo(() => countEmbedTotalChars(state), [state]);
+
+  const activeCodeText =
+    codeTab === 'command' ? commandOutput : codeTab === 'json' ? jsonOutput : scriptOutput;
+
+  const insertIntoDescription = (before, after = '', fallback = 'text') => {
+    const el = descRef.current;
+    const cur = state.description || '';
+    if (!el) {
+      commitState((s) => ({ ...s, description: `${cur}${before}${fallback}${after}` }), true);
+      return;
+    }
+    const start = el.selectionStart ?? cur.length;
+    const end = el.selectionEnd ?? cur.length;
+    const selected = cur.slice(start, end) || fallback;
+    const updated = `${cur.slice(0, start)}${before}${selected}${after}${cur.slice(end)}`;
+    commitState((s) => ({ ...s, description: updated }), true);
+    requestAnimationFrame(() => {
+      el.focus();
+      const pos = start + before.length + selected.length + after.length;
+      el.setSelectionRange(pos, pos);
+    });
+  };
+
+  const handleLoadPreset = (preset) => {
+    if (preset.id === activePresetId) return;
+    // Flush any pending debounce before switching active draft slot
+    if (historyDebounce.current) {
+      clearTimeout(historyDebounce.current);
+      historyDebounce.current = null;
+      const snapshot = pendingPrev.current;
+      pendingPrev.current = null;
+      if (snapshot) {
+        setHistory((h) => ({ past: [...h.past.slice(-39), snapshot], future: [] }));
+      }
+    }
+    const targetDraft = draftsByPreset[preset.id] || preset.state;
+    if (targetDraft?.mode === 'card' && activeTab === 'fields') {
+      setActiveTab('message');
+    }
+    setActivePresetId(preset.id);
+  };
+
+  const handleResetActivePreset = () => {
+    const preset = EMBED_PRESETS.find((p) => p.id === activePresetId);
+    if (!preset) return;
+    commitState(structuredClone(preset.state), true);
+    showToast(`Reset "${preset.label}" to default`);
+  };
+
+  const handleImportSubmit = () => {
+    const parsed = parseAnyInputToState(importText);
+    if (!parsed) {
+      setImportError('Paste a valid {embed}$v... script, {card}$v... script, f!ce command, or Discord JSON.');
+      return;
+    }
+    setImportError('');
+    commitState(parsed, true);
+    setImportOpen(false);
+    setImportText('');
+    showToast('Loaded imported payload');
+  };
+
+  const handleShareLink = () => {
+    const hash = encodeStateToHash(state);
+    if (!hash) {
+      showToast('Embed too large for URL link — copy the script instead');
+      return;
+    }
+    const url = `${window.location.origin}${window.location.pathname}#s=${hash}`;
+    window.history.replaceState(null, '', `#s=${hash}`);
+    copyText(url, () => showToast('Share link copied'));
+  };
+
+  const updateField = (id, patch) => {
+    commitState((s) => ({
+      ...s,
+      fields: s.fields.map((f) => (f.id === id ? { ...f, ...patch } : f)),
+    }));
+  };
+
+  const moveField = (idx, dir) => {
+    commitState((s) => {
+      const next = [...s.fields];
+      const swapIdx = idx + dir;
+      if (swapIdx < 0 || swapIdx >= next.length) return s;
+      [next[idx], next[swapIdx]] = [next[swapIdx], next[idx]];
+      return { ...s, fields: next };
+    }, true);
+  };
+
+  const addField = () => {
+    if (state.fields.length >= DISCORD_LIMITS.fieldsMax) return;
+    commitState(
+      (s) => ({
+        ...s,
+        fields: [...s.fields, { id: makeId('fld'), name: 'Field title', value: 'Value', inline: true }],
+      }),
+      true
+    );
+  };
+
+  const removeField = (id) => {
+    commitState((s) => ({ ...s, fields: s.fields.filter((f) => f.id !== id) }), true);
+  };
+
+  const addButton = () => {
+    if (state.buttons.length >= DISCORD_LIMITS.buttonsMax) return;
+    commitState(
+      (s) => ({
+        ...s,
+        buttons: [...s.buttons, { id: makeId('btn'), label: 'Button Label', url: 'https://fadebot.me' }],
+      }),
+      true
+    );
+  };
+
+  const updateButton = (id, patch) => {
+    commitState((s) => ({
+      ...s,
+      buttons: s.buttons.map((b) => (b.id === id ? { ...b, ...patch } : b)),
+    }));
+  };
+
+  const removeButton = (id) => {
+    commitState((s) => ({ ...s, buttons: s.buttons.filter((b) => b.id !== id) }), true);
+  };
+
+  const isCard = state.mode === 'card';
+  const charPct = Math.min(100, Math.round((totalEmbedChars / DISCORD_LIMITS.embedTotalMax) * 100));
+  const activePresetLabel = EMBED_PRESETS.find((p) => p.id === activePresetId)?.label || 'Custom';
+
+  const visibleTabs = useMemo(
+    () => EDITOR_TABS.filter((t) => (isCard ? t.id !== 'fields' : true)),
+    [isCard]
+  );
+
+  return (
+    <div id="top" className="min-h-screen bg-[#fafafc] text-[#111111]" style={{ fontFamily: "'DM Sans', 'Plus Jakarta Sans', system-ui, sans-serif" }}>
+      <StudioNavbar />
+
+      <main id="main" className="pt-8 sm:pt-28">
+        {/* Editorial Hero Header (Kerny-inspired alabaster space + floating speech bubble + capsule bar) */}
+        <section className="mx-auto max-w-[84rem] px-5 pb-8 sm:px-8 sm:pb-10">
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+            {/* Editorial Display Title with Mascot & Speech Bubble */}
+            <div>
+              <h1 className="text-[clamp(2.35rem,4.6vw,4.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-[#111111]">
+                <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span>Design</span>
+                  <span className="relative inline-flex items-center">
+                    <span className="grid h-12 w-12 sm:h-14 sm:w-14 place-items-center rounded-2xl bg-white border border-[#eff0f4] shadow-[0_12px_24px_rgba(20,35,92,0.08)]">
+                      <img src="logo.png" alt="" className="h-7 w-7 sm:h-8 sm:w-8 object-contain" />
+                    </span>
+                    <span className="ml-2 inline-flex items-center rounded-[18px] rounded-bl-none bg-white px-4 py-2 text-[14px] sm:text-[15px] font-normal tracking-normal text-[#111111] shadow-[0_20px_24px_rgba(20,35,92,0.09),0_4px_10px_rgba(20,35,92,0.06)] border border-[#eff0f4]">
+                      Hey @{sampleCtx.username}!
+                    </span>
+                  </span>
+                </span>
+                <span className="block mt-1.5">Discord embeds cleanly.</span>
+              </h1>
+              <p className="mt-3.5 max-w-xl text-[16px] sm:text-[18px] leading-[1.45] tracking-[-0.02em] text-[#5b5b74]">
+                Craft rich messages or Components v2 cards visually and copy ready-to-run Fade scripts in one click.
+              </p>
+            </div>
+
+            {/* Right Capsule Control Stack (Mode + Quick Utility + White Capsule Bar) */}
+            <div className="flex flex-col items-start lg:items-end gap-3">
+              {/* Calm Subtle Utility Controls */}
+              <div className="flex flex-wrap items-center gap-1.5 text-[12.5px] font-medium text-[#5b5b74]">
+                <div className="inline-flex rounded-full border border-[#eff0f4] bg-white p-1 shadow-[0_4px_12px_rgba(170,169,193,0.08)]">
+                  {[
+                    { id: 'embed', label: 'Classic Embed' },
+                    { id: 'card', label: 'Card v2' },
+                  ].map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => commitState((s) => ({ ...s, mode: m.id }), true)}
+                      className={`rounded-full px-3.5 py-1 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                        state.mode === m.id ? 'bg-[#111111] text-white' : 'text-[#5b5b74] hover:text-[#111111]'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={undo}
+                  disabled={!history.past.length}
+                  title="Undo"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-[#eff0f4] bg-white text-[#5b5b74] hover:text-[#111111] disabled:opacity-35 cursor-pointer"
+                >
+                  <Undo2 className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={redo}
+                  disabled={!history.future.length}
+                  title="Redo"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-[#eff0f4] bg-white text-[#5b5b74] hover:text-[#111111] disabled:opacity-35 cursor-pointer"
+                >
+                  <Redo2 className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(true)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#eff0f4] bg-white px-3.5 hover:text-[#111111] cursor-pointer"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>Import</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleShareLink}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#eff0f4] bg-white px-3.5 hover:text-[#111111] cursor-pointer"
+                >
+                  <Share2 className="h-3.5 w-3.5" />
+                  <span>Share</span>
+                </button>
+              </div>
+
+              {/* Signature White Pill Capsule (Preset Selector + Dark CTA) */}
+              <div
+                className={`flex w-full sm:w-auto flex-wrap sm:flex-nowrap items-center justify-between gap-2 rounded-3xl sm:rounded-full border border-[#eff0f4] bg-white p-1.5 pl-2.5 sm:pl-3 ${SOFT_ELEVATION}`}
+              >
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-0.5 pr-1">
+                  {EMBED_PRESETS.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => handleLoadPreset(p)}
+                      className={`shrink-0 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer ${
+                        activePresetId === p.id
+                          ? 'bg-[#f1f2f7] text-[#111111]'
+                          : 'text-[#5b5b74] hover:text-[#111111]'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => copyText(scriptOutput, () => showToast('Copied Fade script'))}
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#111111] px-5 py-2.5 text-[13px] font-medium text-white transition-transform hover:scale-[1.02] cursor-pointer"
+                >
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy Script</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Signature Framed Studio Stage (Vivid Fade Crimson Frame wrapping Sculpted Studio Window) */}
+        <section className="mx-auto max-w-[84rem] px-3 sm:px-8">
+          <div
+            className="rounded-[28px] sm:rounded-[38px] p-3 sm:p-6 shadow-[0_28px_70px_rgba(163,28,41,0.16)]"
+            style={{
+              background:
+                'radial-gradient(95% 110% at 15% 10%, #fb7185 0%, #e11d48 34%, #881337 72%, #240914 100%)',
+            }}
+          >
+            {/* Inner Rounded Application Frame */}
+            <div className="overflow-hidden rounded-[22px] sm:rounded-[28px] bg-white shadow-[0_32px_80px_rgba(10,8,14,0.38)] grid grid-cols-1 lg:grid-cols-12">
+              {/* LEFT HALF: Crisp White Porcelain Tabbed Form Studio */}
+              <div className="lg:col-span-6 flex flex-col justify-between bg-white p-5 sm:p-7">
+                <div>
+                  {/* Clean Single-Row Soft Pill Tabs */}
+                  <div className="flex flex-wrap items-center gap-1 pb-4 border-b border-[#eff0f4]">
+                    {visibleTabs.map((tab) => {
+                      const countBadge =
+                        tab.id === 'fields'
+                          ? state.fields.length
+                          : tab.id === 'buttons'
+                            ? state.buttons.length
+                            : null;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveTab(tab.id)}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-all cursor-pointer ${
+                            activeTab === tab.id
+                              ? 'bg-[#111111] text-white shadow-sm'
+                              : 'text-[#5b5b74] hover:bg-[#f4f4f8] hover:text-[#111111]'
+                          }`}
+                        >
+                          <span>{tab.label}</span>
+                          {typeof countBadge === 'number' && countBadge > 0 && (
+                            <span
+                              className={`text-[11px] tabular-nums ${
+                                activeTab === tab.id ? 'text-white/75' : 'text-[#8b8ba1]'
+                              }`}
+                            >
+                              {countBadge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active Inspector Body */}
+                  <div className="pt-5 space-y-5">
+                    {activeTab === 'message' && (
+                      <>
+                        {!isCard && (
+                          <div>
+                            <div className="mb-1.5 flex items-center justify-between">
+                              <label className="text-[12.5px] font-medium text-[#111111]">
+                                Message above embed
+                              </label>
+                              <span className="text-[11px] text-[#5b5b74] tabular-nums">
+                                {(state.content || '').length}/{DISCORD_LIMITS.content}
+                              </span>
+                            </div>
+                            <textarea
+                              rows={2}
+                              value={state.content}
+                              onChange={(e) => commitState((s) => ({ ...s, content: e.target.value }))}
+                              placeholder="Welcome {user} to **{server}**!"
+                              className="w-full resize-y rounded-xl border border-[#ebecf2] bg-[#f7f7fa] px-3.5 py-2.5 text-[13.5px] text-[#111111] placeholder:text-[#8b8ba1] outline-none focus:border-[#e11d48]/45 focus:bg-white focus:ring-4 focus:ring-[#e11d48]/8"
+                            />
+                          </div>
+                        )}
+
+                        <div>
+                          <label className="mb-2 block text-[12.5px] font-medium text-[#111111]">
+                            Accent color
+                          </label>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <label className="relative h-9 w-11 cursor-pointer overflow-hidden rounded-xl border border-[#ebecf2] shadow-xs">
+                              <input
+                                type="color"
+                                value={normalizeHexColor(state.color)}
+                                onChange={(e) => commitState((s) => ({ ...s, color: e.target.value }))}
+                                aria-label="Pick accent color"
+                                className="absolute -inset-2 h-14 w-14 cursor-pointer border-0 bg-transparent"
+                              />
+                            </label>
+
+                            <input
+                              type="text"
+                              value={state.color}
+                              onChange={(e) => commitState((s) => ({ ...s, color: e.target.value }))}
+                              className="h-9 w-24 rounded-xl border border-[#ebecf2] bg-[#f7f7fa] px-3 font-mono-tech text-[12.5px] text-[#111111] outline-none focus:border-[#e11d48]/45 focus:bg-white"
+                            />
+
+                            <div className="flex flex-wrap items-center gap-1.5 pl-1">
+                              {COLOR_SWATCHES.map((sw) => (
+                                <button
+                                  key={sw.hex}
+                                  type="button"
+                                  onClick={() => commitState((s) => ({ ...s, color: sw.hex }), true)}
+                                  title={`${sw.name} (${sw.hex})`}
+                                  className={`h-6 w-6 rounded-full border border-black/10 transition-transform hover:scale-110 cursor-pointer ${
+                                    normalizeHexColor(state.color) === sw.hex
+                                      ? 'ring-2 ring-[#111111] ring-offset-2 ring-offset-white'
+                                      : ''
+                                  }`}
+                                  style={{ backgroundColor: sw.hex }}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                          <div className={isCard ? 'sm:col-span-2' : ''}>
+                            <StudioInput
+                              label={isCard ? 'Card header' : 'Embed title'}
+                              value={state.title}
+                              onChange={(v) => commitState((s) => ({ ...s, title: v }))}
+                              placeholder="Welcome aboard, {user.name}"
+                              maxLen={DISCORD_LIMITS.title}
+                            />
+                          </div>
+                          {!isCard && (
+                            <StudioInput
+                              label="Title link URL"
+                              value={state.url}
+                              onChange={(v) => commitState((s) => ({ ...s, url: v }))}
+                              placeholder="https://fadebot.me"
+                            />
+                          )}
+                        </div>
+
+                        <div>
+                          <div className="mb-1.5 flex items-center justify-between">
+                            <label className="text-[12.5px] font-medium text-[#111111]">
+                              {isCard ? 'Card body' : 'Description'}
+                            </label>
+                            <span className="text-[11px] text-[#5b5b74] tabular-nums">
+                              {(state.description || '').length}/
+                              {isCard ? DISCORD_LIMITS.cardBody : DISCORD_LIMITS.description}
+                            </span>
+                          </div>
+
+                          <div className="rounded-2xl border border-[#ebecf2] bg-[#f7f7fa] focus-within:border-[#e11d48]/45 focus-within:bg-white focus-within:ring-4 focus-within:ring-[#e11d48]/8 transition-all">
+                            <div className="flex flex-wrap items-center gap-1 border-b border-[#ebecf2] px-3 py-2 text-[11.5px] font-medium text-[#5b5b74]">
+                              {[
+                                { label: 'Bold', before: '**', after: '**', def: 'bold' },
+                                { label: 'Italic', before: '*', after: '*', def: 'italic' },
+                                { label: 'Code', before: '`', after: '`', def: 'code' },
+                                { label: 'Quote', before: '> ', after: '', def: 'quote' },
+                                { label: 'Subtext', before: '-# ', after: '', def: 'note' },
+                                { label: 'Link', before: '[', after: '](https://fadebot.me)', def: 'Click' },
+                              ].map((fmt) => (
+                                <button
+                                  key={fmt.label}
+                                  type="button"
+                                  onClick={() => insertIntoDescription(fmt.before, fmt.after, fmt.def)}
+                                  className="rounded-lg px-2 py-1 hover:bg-black/[0.06] hover:text-[#111111] transition-colors cursor-pointer"
+                                >
+                                  {fmt.label}
+                                </button>
+                              ))}
+                              <span className="mx-1 h-3.5 w-px bg-[#e2e3ec]" />
+                              {['{user}', '{server}', '{ordinal}'].map((tok) => (
+                                <button
+                                  key={tok}
+                                  type="button"
+                                  onClick={() => insertIntoDescription(tok, '', '')}
+                                  className="rounded-full bg-[#e11d48]/10 px-2.5 py-0.5 font-mono-tech text-[11px] text-[#be123c] hover:bg-[#e11d48]/18 cursor-pointer"
+                                >
+                                  +{tok}
+                                </button>
+                              ))}
+                            </div>
+
+                            <textarea
+                              ref={descRef}
+                              rows={5}
+                              value={state.description}
+                              onChange={(e) => commitState((s) => ({ ...s, description: e.target.value }))}
+                              placeholder="Write using Discord markdown and Fade variables..."
+                              className="w-full resize-y bg-transparent p-3.5 text-[13.5px] leading-[1.55] text-[#111111] placeholder:text-[#8b8ba1] outline-none"
+                            />
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    {activeTab === 'author' && (
+                      <div className="space-y-5">
+                        {!isCard && (
+                          <div className="space-y-3.5">
+                            <h3 className="text-[13.5px] font-semibold text-[#111111]">Author Header</h3>
+                            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                              <StudioInput
+                                label="Author name"
+                                value={state.authorName}
+                                onChange={(v) => commitState((s) => ({ ...s, authorName: v }))}
+                                placeholder="{server} · Dispatch"
+                                maxLen={DISCORD_LIMITS.authorName}
+                              />
+                              <StudioInput
+                                label="Author icon"
+                                value={state.authorIcon}
+                                onChange={(v) => commitState((s) => ({ ...s, authorIcon: v }))}
+                                placeholder="{servericon} or https://..."
+                                quickAction={
+                                  <button
+                                    type="button"
+                                    onClick={() => commitState((s) => ({ ...s, authorIcon: '{servericon}' }), true)}
+                                    className="text-[11px] font-medium text-[#e11d48] hover:underline cursor-pointer"
+                                  >
+                                    Use server icon
+                                  </button>
+                                }
+                              />
+                            </div>
+                            <StudioInput
+                              label="Author link URL"
+                              value={state.authorUrl}
+                              onChange={(v) => commitState((s) => ({ ...s, authorUrl: v }))}
+                              placeholder="https://fadebot.me"
+                            />
+                          </div>
+                        )}
+
+                        <div className={!isCard ? 'border-t border-[#eff0f4] pt-5 space-y-3.5' : 'space-y-3.5'}>
+                          <h3 className="text-[13.5px] font-semibold text-[#111111]">Footer &amp; Timestamp</h3>
+                          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                            <div className={isCard ? 'sm:col-span-2' : ''}>
+                              <StudioInput
+                                label="Footer text"
+                                value={state.footerText}
+                                onChange={(v) => commitState((s) => ({ ...s, footerText: v }))}
+                                placeholder="Member #{count} · Fade"
+                                maxLen={DISCORD_LIMITS.footerText}
+                              />
+                            </div>
+                            {!isCard && (
+                              <StudioInput
+                                label="Footer icon"
+                                value={state.footerIcon}
+                                onChange={(v) => commitState((s) => ({ ...s, footerIcon: v }))}
+                                placeholder="{servericon}"
+                                quickAction={
+                                  <button
+                                    type="button"
+                                    onClick={() => commitState((s) => ({ ...s, footerIcon: '{servericon}' }), true)}
+                                    className="text-[11px] font-medium text-[#e11d48] hover:underline cursor-pointer"
+                                  >
+                                    Use server icon
+                                  </button>
+                                }
+                              />
+                            )}
+                          </div>
+
+                          {!isCard && (
+                            <label className="inline-flex items-center gap-2.5 rounded-xl border border-[#ebecf2] bg-[#f7f7fa] px-3.5 py-2.5 text-[13px] font-medium text-[#111111] cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={Boolean(state.timestamp)}
+                                onChange={(e) => commitState((s) => ({ ...s, timestamp: e.target.checked }), true)}
+                                className="accent-[#e11d48] h-4 w-4"
+                              />
+                              <span>Show live Discord timestamp</span>
+                            </label>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {activeTab === 'fields' && !isCard && (
+                      <div className="space-y-3">
+                        {state.fields.map((f, idx) => (
+                          <div
+                            key={f.id}
+                            className="rounded-2xl border border-[#ebecf2] bg-[#f9f9fc] p-4 space-y-2.5"
+                          >
+                            <div className="flex items-center justify-between gap-2 text-[12px]">
+                              <span className="font-medium text-[#5b5b74]">Field {idx + 1}</span>
+                              <div className="flex items-center gap-2">
+                                <label className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#ebecf2] px-2.5 py-0.5 text-[11.5px] font-medium text-[#111111] cursor-pointer">
+                                  <input
+                                    type="checkbox"
+                                    checked={Boolean(f.inline)}
+                                    onChange={(e) => updateField(f.id, { inline: e.target.checked })}
+                                    className="accent-[#e11d48]"
+                                  />
+                                  <span>Inline</span>
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() => moveField(idx, -1)}
+                                  disabled={idx === 0}
+                                  className="p-1 text-[#5b5b74] hover:text-[#111111] disabled:opacity-30 cursor-pointer"
+                                >
+                                  <ArrowUp className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => moveField(idx, 1)}
+                                  disabled={idx === state.fields.length - 1}
+                                  className="p-1 text-[#5b5b74] hover:text-[#111111] disabled:opacity-30 cursor-pointer"
+                                >
+                                  <ArrowDown className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => removeField(f.id)}
+                                  className="p-1 text-[#5b5b74] hover:text-[#e11d48] cursor-pointer"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                              <input
+                                type="text"
+                                value={f.name}
+                                onChange={(e) => updateField(f.id, { name: e.target.value })}
+                                placeholder="Field title"
+                                maxLength={DISCORD_LIMITS.fieldName}
+                                className="rounded-xl border border-[#ebecf2] bg-white px-3 py-2 text-[13px] text-[#111111] outline-none focus:border-[#e11d48]/45"
+                              />
+                              <input
+                                type="text"
+                                value={f.value}
+                                onChange={(e) => updateField(f.id, { value: e.target.value })}
+                                placeholder="Field content"
+                                maxLength={DISCORD_LIMITS.fieldValue}
+                                className="rounded-xl border border-[#ebecf2] bg-white px-3 py-2 text-[13px] text-[#111111] outline-none focus:border-[#e11d48]/45"
+                              />
+                            </div>
+                          </div>
+                        ))}
+
+                        <button
+                          type="button"
+                          onClick={addField}
+                          disabled={state.fields.length >= DISCORD_LIMITS.fieldsMax}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#d8d9e4] bg-[#fafafc] py-3 text-[13px] font-medium text-[#5b5b74] hover:border-[#111111] hover:text-[#111111] transition-colors disabled:opacity-40 cursor-pointer"
+                        >
+                          <Plus className="h-4 w-4" />
+                          <span>Add Embed Field ({state.fields.length}/{DISCORD_LIMITS.fieldsMax})</span>
+                        </button>
+                      </div>
+                    )}
+
+                    {activeTab === 'media' && (
+                      <div className="space-y-4">
+                        <StudioInput
+                          label="Thumbnail image URL or variable"
+                          value={state.thumbnail}
+                          onChange={(v) => commitState((s) => ({ ...s, thumbnail: v }))}
+                          placeholder="https://... or {user.avatar}"
+                          quickAction={
+                            <div className="flex gap-2.5 text-[11px] font-medium text-[#e11d48]">
+                              <button
+                                type="button"
+                                onClick={() => commitState((s) => ({ ...s, thumbnail: '{user.avatar}' }), true)}
+                                className="hover:underline cursor-pointer"
+                              >
+                                Member avatar
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => commitState((s) => ({ ...s, thumbnail: '{servericon}' }), true)}
+                                className="hover:underline cursor-pointer"
+                              >
+                                Server icon
+                              </button>
+                            </div>
+                          }
+                        />
+                        <StudioInput
+                          label="Large banner image URL"
+                          value={state.image}
+                          onChange={(v) => commitState((s) => ({ ...s, image: v }))}
+                          placeholder="https://example.com/banner.png"
+                        />
+                      </div>
+                    )}
+
+                    {activeTab === 'buttons' && (
+                      <div className="space-y-3">
+                        <p className="text-[12.5px] text-[#5b5b74]">
+                          Attach up to 5 link buttons in <code className="font-mono-tech text-[#111111]">f!ce</code> or up to 3 in welcome &amp; webhooks.
+                        </p>
+
+                        {state.buttons.map((b, idx) => (
+                          <div
+                            key={b.id}
+                            className="flex flex-col gap-2 rounded-2xl border border-[#ebecf2] bg-[#f9f9fc] p-3.5 sm:flex-row sm:items-center"
+                          >
+                            <span className="text-[12px] font-medium text-[#8b8ba1] w-5">
+                              {idx + 1}.
+                            </span>
+                            <input
+                              type="text"
+                              value={b.label}
+                              onChange={(e) => updateButton(b.id, { label: e.target.value })}
+                              placeholder="Button label"
+                              maxLength={80}
+                              className="w-full sm:w-36 rounded-xl border border-[#ebecf2] bg-white px-3 py-2 text-[13px] text-[#111111] outline-none focus:border-[#e11d48]/45"
+                            />
+                            <input
+                              type="url"
+                              value={b.url}
+                              onChange={(e) => updateButton(b.id, { url: e.target.value })}
+                              placeholder="https://discord.gg/SmdUGNXjYv"
+                              className="w-full flex-1 rounded-xl border border-[#ebecf2] bg-white px-3 py-2 font-mono-tech text-[12px] text-[#111111] outline-none focus:border-[#e11d48]/45"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => removeButton(b.id)}
+                              className="self-end sm:self-center p-1.5 text-[#5b5b74] hover:text-[#e11d48] cursor-pointer"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        ))}
+
+                        <button
+                          type="button"
+                          onClick={addButton}
+                          disabled={state.buttons.length >= DISCORD_LIMITS.buttonsMax}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#d8d9e4] bg-[#fafafc] py-3 text-[13px] font-medium text-[#5b5b74] hover:border-[#111111] hover:text-[#111111] transition-colors disabled:opacity-40 cursor-pointer"
+                        >
+                          <Plus className="h-4 w-4" />
+                          <span>Add Link Button ({state.buttons.length}/{DISCORD_LIMITS.buttonsMax})</span>
+                        </button>
+                      </div>
+                    )}
+
+                    {activeTab === 'vars' && (
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                          <StudioInput
+                            label="Sample member display"
+                            value={sampleCtx.displayName}
+                            onChange={(v) =>
+                              setSampleCtx((p) => ({
+                                ...p,
+                                displayName: v,
+                                username: v.toLowerCase().replace(/[^a-z0-9_.-]/g, '') || 'billy',
+                              }))
+                            }
+                            placeholder="Billy"
+                          />
+                          <StudioInput
+                            label="Sample server name"
+                            value={sampleCtx.server}
+                            onChange={(v) => setSampleCtx((p) => ({ ...p, server: v }))}
+                            placeholder="Fade Headquarters"
+                          />
+                        </div>
+
+                        <div className="max-h-[300px] overflow-y-auto rounded-2xl border border-[#ebecf2] divide-y divide-[#eff0f4]">
+                          {SCRIPT_VARIABLES.flatMap((g) => g.items).map((item) => (
+                            <div
+                              key={item.token}
+                              className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[#f9f9fc]"
+                            >
+                              <div className="min-w-0 flex items-center gap-2.5">
+                                <code className="rounded-md bg-[#e11d48]/10 px-2 py-0.5 font-mono-tech text-[11.5px] font-medium text-[#be123c]">
+                                  {item.token}
+                                </code>
+                                <span className="truncate text-[12.5px] text-[#5b5b74]">{item.desc}</span>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-1.5 text-[11.5px] font-medium">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    insertIntoDescription(item.token, '', '');
+                                    showToast(`Inserted ${item.token}`);
+                                  }}
+                                  className="rounded-full border border-[#ebecf2] bg-white px-2.5 py-1 text-[#111111] hover:border-[#111111] cursor-pointer"
+                                >
+                                  Insert
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => copyText(item.token, () => showToast(`Copied ${item.token}`))}
+                                  className="rounded-full px-2 py-1 text-[#5b5b74] hover:text-[#111111] cursor-pointer"
+                                >
+                                  Copy
+                                </button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Subtle Bottom Slot Controls + Character Health Bar */}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#eff0f4] pt-4 text-[12px] text-[#5b5b74]">
+                  <div className="flex items-center gap-3">
+                    <span>
+                      Tab: <strong className="font-medium text-[#111111]">{activePresetLabel}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleResetActivePreset}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#f4f4f8] px-2.5 py-1 text-[11px] font-medium text-[#5b5b74] hover:text-[#111111] cursor-pointer"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span>Reset default</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        commitState(createDefaultState(), true);
+                        showToast(`Cleared "${activePresetLabel}"`);
+                      }}
+                      className="rounded-full px-2 py-1 text-[11px] font-medium text-[#5b5b74] hover:bg-[#fff1f2] hover:text-[#e11d48] cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-1.5 w-24 overflow-hidden rounded-full bg-[#eff0f4]">
+                      <div
+                        className={`h-full rounded-full transition-all ${
+                          totalEmbedChars > DISCORD_LIMITS.embedTotalMax ? 'bg-[#e11d48]' : 'bg-[#10b981]'
+                        }`}
+                        style={{ width: `${charPct}%` }}
+                      />
+                    </div>
+                    <span className="tabular-nums">
+                      {totalEmbedChars.toLocaleString()} / {DISCORD_LIMITS.embedTotalMax.toLocaleString()} chars
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT HALF: Authentic Discord Stage + Crisp Code Dock */}
+              <div className="lg:col-span-6 flex flex-col justify-between bg-[#1e1f25] text-white border-t lg:border-t-0 lg:border-l border-white/[0.08]">
+                <DiscordPreview
+                  state={state}
+                  sample={sampleCtx}
+                  resolveVars={resolveVars}
+                  onToggleResolveVars={() => setResolveVars((v) => !v)}
+                />
+
+                {/* Integrated Bottom Code Export Console */}
+                <div className="border-t border-white/[0.08] bg-[#17181d] p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+                    <div className="inline-flex rounded-full bg-[#24252d] p-0.5 text-[12px] font-medium">
+                      {[
+                        { id: 'script', label: 'Fade Script' },
+                        { id: 'command', label: 'Command' },
+                        { id: 'json', label: 'JSON' },
+                      ].map((tab) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setCodeTab(tab.id)}
+                          className={`rounded-full px-3.5 py-1 transition-colors cursor-pointer ${
+                            codeTab === tab.id ? 'bg-white text-[#111111]' : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => copyText(activeCodeText, () => showToast(`Copied ${codeTab}`))}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#e11d48] px-4 py-1.5 text-[12px] font-medium text-white hover:bg-[#be123c] transition-colors cursor-pointer"
+                    >
+                      <Copy className="h-3 w-3" />
+                      <span>Copy Output</span>
+                    </button>
+                  </div>
+
+                  {codeTab === 'command' && (
+                    <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                      {COMMAND_TARGETS.map((t) => (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setCmdTarget(t.id)}
+                          className={`rounded-full px-3 py-1 font-mono-tech text-[11px] transition-colors cursor-pointer ${
+                            cmdTarget === t.id
+                              ? 'bg-white text-[#111111] font-semibold'
+                              : 'bg-white/[0.06] text-zinc-300 hover:bg-white/[0.12]'
+                          }`}
+                        >
+                          {t.label}
+                        </button>
+                      ))}
+                      {cmdTarget === 'ce' && (
+                        <input
+                          type="text"
+                          value={cmdChannel}
+                          onChange={(e) => setCmdChannel(e.target.value)}
+                          placeholder="#channel"
+                          className="ml-auto w-28 rounded-full border border-white/12 bg-[#111216] px-3 py-1 font-mono-tech text-[11px] text-white outline-none"
+                        />
+                      )}
+                      {cmdTarget === 'webhook' && (
+                        <input
+                          type="text"
+                          value={cmdWebhook}
+                          onChange={(e) => setCmdWebhook(e.target.value)}
+                          placeholder="webhook"
+                          className="ml-auto w-28 rounded-full border border-white/12 bg-[#111216] px-3 py-1 font-mono-tech text-[11px] text-white outline-none"
+                        />
+                      )}
+                    </div>
+                  )}
+
+                  <textarea
+                    rows={codeTab === 'json' ? 7 : 4}
+                    readOnly={codeTab !== 'script'}
+                    value={activeCodeText}
+                    onChange={(e) => {
+                      if (codeTab !== 'script') return;
+                      const parsed = parseAnyInputToState(e.target.value);
+                      if (parsed) commitState(parsed);
+                    }}
+                    spellCheck={false}
+                    aria-label="Generated output"
+                    className="w-full resize-y rounded-2xl border border-white/[0.08] bg-[#111216] p-3.5 font-mono-tech text-[11.5px] leading-[1.6] text-zinc-200 outline-none focus:border-white/25"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Kerny-inspired Seamless Dark Obsidian Reference Strip (#1e1f25) */}
+        <section
+          id="studio-dark-section"
+          className="mt-20 rounded-t-[36px] sm:rounded-t-[52px] bg-[#1e1f25] text-white px-5 pt-16 pb-24 sm:px-8 sm:pt-20 sm:pb-12"
+        >
+          <div className="mx-auto max-w-[84rem]">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
+                  One script everywhere in Fade.
+                </h2>
+                <p className="mt-2 text-[15.5px] text-white/65">
+                  Paste the exact generated script across welcome cards, auto-responders, webhooks, or live announcements.
+                </p>
+              </div>
+              <a
+                href="docs#scripts"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-5 py-2.5 text-[13.5px] font-medium text-white hover:bg-white hover:text-[#111111] transition-colors self-start"
+              >
+                <span>Read Scripting Docs</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {[
+                {
+                  title: 'Post & edit channels',
+                  desc: 'Drop scripts straight into any channel or edit existing bot embeds in place by message link.',
+                  cmd: 'f!ce #welcome {embed}$v...',
+                },
+                {
+                  title: 'Greet arrivals automatically',
+                  desc: 'Works seamlessly with {welcome}, {goodbye}, {user.name}, {ordinal}, and member avatars.',
+                  cmd: '/welcome script script:...',
+                },
+                {
+                  title: 'Relay via webhooks',
+                  desc: 'Send announcements under custom avatars and names using managed guild webhook relays.',
+                  cmd: 'f!webhook send news {embed}$v...',
+                },
+              ].map((card) => (
+                <div
+                  key={card.title}
+                  className="flex flex-col justify-between rounded-[24px] border border-white/[0.08] bg-[#25262e] p-6"
+                >
+                  <div>
+                    <h3 className="text-[19px] font-medium tracking-[-0.025em] text-white">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[1.55] text-white/65">{card.desc}</p>
+                  </div>
+                  <div className="mt-5 rounded-xl bg-[#17181d] px-3.5 py-2.5 font-mono-tech text-[11.5px] text-[#fda4af]">
+                    {card.cmd}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Minimal Colophon */}
+            <footer className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 text-[13px] text-white/55 sm:flex-row">
+              <div className="flex items-center gap-2.5">
+                <img src="logo-dark.png" alt="" className="h-4 w-4 object-contain" />
+                <span className="font-medium text-white">fade</span>
+              </div>
+              <div className="flex flex-wrap gap-6">
+                <a href="/" className="hover:text-white transition-colors">Home</a>
+                <a href="commands" className="hover:text-white transition-colors">Commands</a>
+                <a href="faq" className="hover:text-white transition-colors">FAQ</a>
+                <a href="docs" className="hover:text-white transition-colors">Docs</a>
+                <a href="developers" className="hover:text-white transition-colors">Team</a>
+                <a href="changelog" className="hover:text-white transition-colors">Changelog</a>
+                <a href="legal" className="hover:text-white transition-colors">Legal</a>
+                <a
+                  href={SUPPORT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:underline"
+                >
+                  Discord ↗
+                </a>
+              </div>
+              <span>© 2026 Fade</span>
+            </footer>
+          </div>
+        </section>
+      </main>
+
+      {/* Import Script / JSON Modal */}
+      <AnimatePresence>
+        {importOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              className="w-full max-w-xl rounded-[28px] border border-[#eff0f4] bg-white p-6 text-[#111111] shadow-[0_32px_70px_rgba(17,19,29,0.22)]"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-[20px] font-medium tracking-[-0.03em]">
+                    Import Script or JSON
+                  </h3>
+                  <p className="text-[13px] text-[#5b5b74]">
+                    Paste an existing Fade script, command, or Discord JSON payload.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(false)}
+                  aria-label="Close modal"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-[#f4f4f8] text-[#5b5b74] hover:text-[#111111] cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <textarea
+                rows={7}
+                value={importText}
+                onChange={(e) => {
+                  setImportText(e.target.value);
+                  setImportError('');
+                }}
+                placeholder={'{embed}$v{title: Hello}$v{description: World}  or  f!ce ...  or  {"embeds": [...]}'}
+                spellCheck={false}
+                className="mt-4 w-full resize-y rounded-2xl border border-[#ebecf2] bg-[#f7f7fa] p-3.5 font-mono-tech text-[12px] leading-[1.55] text-[#111111] placeholder:text-[#8b8ba1] outline-none focus:border-[#e11d48]/45 focus:bg-white"
+              />
+
+              {importError && (
+                <p className="mt-2 text-[12px] font-medium text-[#e11d48]">{importError}</p>
+              )}
+
+              <div className="mt-4 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(false)}
+                  className="rounded-full px-4 py-2 text-[13px] font-medium text-[#5b5b74] hover:text-[#111111] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleImportSubmit}
+                  className="rounded-full bg-[#111111] px-5 py-2 text-[13px] font-medium text-white hover:opacity-90 cursor-pointer"
+                >
+                  Load into Studio
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Feedback Toast */}
+      <AnimatePresence>
+        {toastMsg && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-20 sm:bottom-8 left-1/2 z-[140] -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-2 text-[13px] font-medium text-white shadow-[0_14px_30px_rgba(17,19,29,0.28)]"
+          >
+            <Check className="h-3.5 w-3.5 text-emerald-400" />
+            <span>{toastMsg}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

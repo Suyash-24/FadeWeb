@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" class="bg-[#fafafc]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Embed Studio — fade</title>
+<meta name="description" content="Visual Discord Embed & Components v2 Card studio for Fade. Design rich embeds cleanly with live variables, inline fields, buttons, and instant $v export.">
+<meta name="theme-color" content="#fafafc">
+<link rel="icon" href="logo.png">
+<meta property="og:site_name" content="fade">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Embed Studio — fade">
+<meta property="og:description" content="Design rich Discord embeds and Components v2 cards visually, preview live variables, and export clean {embed}$v scripts for Fade.">
+<meta name="twitter:card" content="summary">
+<script>
+(function () {
+  if (location.pathname.endsWith('.html')) {
+    var c = location.pathname.slice(0, -5);
+    history.replaceState(null, '', (c === '/index' ? '/' : c) + location.search + location.hash);
+  }
+})();
+</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#fafafc] text-[#111111] antialiased selection:bg-[#e11d48]/15 selection:text-[#111111]">
+<a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#111111] focus:text-white focus:font-medium" href="#main">Skip to studio</a>
+<div id="root"></div>
+<script type="module" src="/embed/main.jsx"></script>
+</body>
+</html>
