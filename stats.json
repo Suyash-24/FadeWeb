@@ -6,7 +6,7 @@
   "subcommands": 616,
   "modules": 24,
   "latency_ms": 16,
-  "uptime_sec": 27241,
+  "uptime_sec": 27361,
   "featured_servers": [
     {
       "id": "1327176382995759154",
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4680,
-      "online": 135,
+      "online": 134,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2231,
-      "online": 65,
+      "online": 66,
       "boost_tier": 0,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 59,
+      "online": 60,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1163,
-      "online": 25,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-11-30T21:59:26.905Z"
+  "updated_at": "2026-11-30T22:01:26.905Z"
 }
