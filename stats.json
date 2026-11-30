@@ -1,19 +1,19 @@
 {
   "servers": 105,
-  "members": 27260,
+  "members": 27259,
   "commands": 803,
   "commands_base": 187,
   "subcommands": 616,
   "modules": 24,
-  "latency_ms": 20,
-  "uptime_sec": 25321,
+  "latency_ms": 19,
+  "uptime_sec": 25441,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "a_c13517780a82c429f6e9ae114d99bde4",
       "members": 5087,
-      "online": 131,
+      "online": 132,
       "boost_tier": 3,
       "vanity": "nooreishq"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4680,
-      "online": 140,
+      "online": 141,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -30,8 +30,8 @@
       "id": "1499728290934423733",
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
-      "members": 2232,
-      "online": 72,
+      "members": 2231,
+      "online": 71,
       "boost_tier": 0,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "77e767f37fc3c34371e89fbece4ea623",
       "members": 2070,
-      "online": 91,
+      "online": 92,
       "boost_tier": 1,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 1883,
-      "online": 50,
+      "online": 51,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1502,
-      "online": 63,
+      "online": 62,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "a_f830f7418a1b83132b0825c2a8ece8e8",
       "members": 447,
-      "online": 64,
+      "online": 65,
       "boost_tier": 2,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 378,
-      "online": 19,
+      "online": 20,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-11-30T21:27:26.903Z"
+  "updated_at": "2026-11-30T21:29:26.903Z"
 }
