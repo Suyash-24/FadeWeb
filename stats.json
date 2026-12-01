@@ -6,14 +6,14 @@
   "subcommands": 616,
   "modules": 24,
   "latency_ms": 17,
-  "uptime_sec": 86034,
+  "uptime_sec": 86041,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "a_c13517780a82c429f6e9ae114d99bde4",
       "members": 5087,
-      "online": 262,
+      "online": 263,
       "boost_tier": 3,
       "vanity": "nooreishq"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4680,
-      "online": 308,
+      "online": 307,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -58,7 +58,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 1900,
-      "online": 146,
+      "online": 145,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1501,
-      "online": 71,
+      "online": 72,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 378,
-      "online": 23,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-01T14:19:20.633Z"
+  "updated_at": "2026-12-01T14:19:27.044Z"
 }
