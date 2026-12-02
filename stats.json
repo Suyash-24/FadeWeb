@@ -5,15 +5,15 @@
   "commands_base": 187,
   "subcommands": 616,
   "modules": 24,
-  "latency_ms": null,
-  "uptime_sec": 12,
+  "latency_ms": 33,
+  "uptime_sec": 2881,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "a_c13517780a82c429f6e9ae114d99bde4",
       "members": 5069,
-      "online": 96,
+      "online": 97,
       "boost_tier": 3,
       "vanity": "nooreishq"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4703,
-      "online": 153,
+      "online": 151,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 2937,
-      "online": 50,
+      "online": 51,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-02T22:09:03.824Z"
+  "updated_at": "2026-12-02T22:09:09.787Z"
 }
