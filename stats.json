@@ -1,12 +1,12 @@
 {
   "servers": 106,
-  "members": 28354,
+  "members": 28353,
   "commands": 803,
   "commands_base": 187,
   "subcommands": 616,
   "modules": 24,
-  "latency_ms": 16,
-  "uptime_sec": 33960,
+  "latency_ms": 18,
+  "uptime_sec": 34080,
   "featured_servers": [
     {
       "id": "1327176382995759154",
@@ -21,8 +21,8 @@
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
-      "members": 4702,
-      "online": 349,
+      "members": 4701,
+      "online": 361,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 2930,
-      "online": 141,
+      "online": 140,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -40,7 +40,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2228,
-      "online": 79,
+      "online": 76,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1501,
-      "online": 79,
+      "online": 80,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1164,
-      "online": 31,
+      "online": 32,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "a_f830f7418a1b83132b0825c2a8ece8e8",
       "members": 444,
-      "online": 72,
+      "online": 70,
       "boost_tier": 2,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 415,
-      "online": 90,
+      "online": 94,
       "boost_tier": 3,
       "vanity": "loveverse"
     },
@@ -112,10 +112,10 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 377,
-      "online": 25,
+      "online": 26,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-02T17:32:54.346Z"
+  "updated_at": "2026-12-02T17:34:54.348Z"
 }
