@@ -5,8 +5,8 @@
   "commands_base": 187,
   "subcommands": 616,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 36000,
+  "latency_ms": 18,
+  "uptime_sec": 36120,
   "featured_servers": [
     {
       "id": "1327176382995759154",
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4685,
-      "online": 113,
+      "online": 114,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 2906,
-      "online": 38,
+      "online": 41,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "a_f830f7418a1b83132b0825c2a8ece8e8",
       "members": 444,
-      "online": 55,
+      "online": 56,
       "boost_tier": 2,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 377,
-      "online": 19,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-02T00:38:42.885Z"
+  "updated_at": "2026-12-02T00:40:42.884Z"
 }
