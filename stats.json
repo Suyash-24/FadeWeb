@@ -6,14 +6,14 @@
   "subcommands": 616,
   "modules": 24,
   "latency_ms": 16,
-  "uptime_sec": 13200,
+  "uptime_sec": 13320,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "a_c13517780a82c429f6e9ae114d99bde4",
       "members": 5077,
-      "online": 239,
+      "online": 230,
       "boost_tier": 3,
       "vanity": "nooreishq"
     },
@@ -21,7 +21,7 @@
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
-      "members": 4694,
+      "members": 4693,
       "online": 275,
       "boost_tier": 3,
       "vanity": "nightwaves"
@@ -30,8 +30,8 @@
       "id": "1531891602568515704",
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
-      "members": 2912,
-      "online": 131,
+      "members": 2913,
+      "online": 130,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -40,7 +40,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2230,
-      "online": 48,
+      "online": 46,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1501,
-      "online": 61,
+      "online": 60,
       "boost_tier": 0,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 75,
+      "online": 74,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "a_f830f7418a1b83132b0825c2a8ece8e8",
       "members": 444,
-      "online": 66,
+      "online": 67,
       "boost_tier": 2,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 377,
-      "online": 23,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-02T11:46:54.314Z"
+  "updated_at": "2026-12-02T11:48:54.312Z"
 }
