@@ -5,15 +5,15 @@
   "commands_base": 187,
   "subcommands": 616,
   "modules": 24,
-  "latency_ms": 21,
-  "uptime_sec": 41880,
+  "latency_ms": 27,
+  "uptime_sec": 42000,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "a_c13517780a82c429f6e9ae114d99bde4",
       "members": 5073,
-      "online": 179,
+      "online": 175,
       "boost_tier": 3,
       "vanity": "nooreishq"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4700,
-      "online": 255,
+      "online": 254,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 2934,
-      "online": 104,
+      "online": 101,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -40,7 +40,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2228,
-      "online": 77,
+      "online": 78,
       "boost_tier": 0,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "77e767f37fc3c34371e89fbece4ea623",
       "members": 2091,
-      "online": 95,
+      "online": 97,
       "boost_tier": 1,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "a_75016dfb49775803dee29431a97dd06d",
       "members": 1907,
-      "online": 63,
+      "online": 61,
       "boost_tier": 1,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1501,
-      "online": 70,
+      "online": 69,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-02T19:44:54.369Z"
+  "updated_at": "2026-12-02T19:46:54.380Z"
 }
