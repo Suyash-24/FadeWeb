@@ -6,14 +6,14 @@
   "subcommands": 616,
   "modules": 24,
   "latency_ms": 18,
-  "uptime_sec": 69834,
+  "uptime_sec": 69840,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "c13517780a82c429f6e9ae114d99bde4",
       "members": 5059,
-      "online": 287,
+      "online": 286,
       "boost_tier": 0,
       "vanity": "noor-e-ishq-the-light-of-love-1327176382995759154"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4710,
-      "online": 333,
+      "online": 330,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -58,7 +58,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "a_75016dfb49775803dee29431a97dd06d",
       "members": 1908,
-      "online": 86,
+      "online": 84,
       "boost_tier": 1,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-03T17:32:45.455Z"
+  "updated_at": "2026-12-03T17:32:51.971Z"
 }
