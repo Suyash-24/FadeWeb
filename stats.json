@@ -6,7 +6,7 @@
   "subcommands": 616,
   "modules": 24,
   "latency_ms": 16,
-  "uptime_sec": 7201,
+  "uptime_sec": 7204,
   "featured_servers": [
     {
       "id": "1327176382995759154",
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-04T00:26:05.120Z"
+  "updated_at": "2026-12-04T00:26:07.778Z"
 }
