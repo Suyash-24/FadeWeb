@@ -1,19 +1,19 @@
 {
   "servers": 104,
-  "members": 31198,
+  "members": 31197,
   "commands": 813,
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 34080,
+  "latency_ms": 18,
+  "uptime_sec": 34200,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "c13517780a82c429f6e9ae114d99bde4",
       "members": 5030,
-      "online": 204,
+      "online": 203,
       "boost_tier": 0,
       "vanity": "noor-e-ishq-the-light-of-love-1327176382995759154"
     },
@@ -21,8 +21,8 @@
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
-      "members": 4726,
-      "online": 277,
+      "members": 4725,
+      "online": 265,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 4157,
-      "online": 1133,
+      "online": 1136,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1539,
-      "online": 201,
+      "online": 192,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -76,7 +76,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1490,
-      "online": 69,
+      "online": 70,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1164,
-      "online": 28,
+      "online": 27,
       "boost_tier": 0,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 459,
-      "online": 86,
+      "online": 87,
       "boost_tier": 3,
       "vanity": "loveverse"
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-06T19:15:56.858Z"
+  "updated_at": "2026-12-06T19:17:56.864Z"
 }
