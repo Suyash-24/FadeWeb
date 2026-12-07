@@ -1,19 +1,19 @@
 {
   "servers": 106,
-  "members": 31889,
+  "members": 31941,
   "commands": 813,
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 21,
-  "uptime_sec": 16561,
+  "latency_ms": 22,
+  "uptime_sec": 16681,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "c13517780a82c429f6e9ae114d99bde4",
       "members": 5027,
-      "online": 255,
+      "online": 254,
       "boost_tier": 0,
       "vanity": "noor-e-ishq-the-light-of-love-1327176382995759154"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4720,
-      "online": 307,
+      "online": 305,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 4162,
-      "online": 1166,
+      "online": 1171,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -40,7 +40,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2222,
-      "online": 49,
+      "online": 46,
       "boost_tier": 0,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2118,
-      "online": 87,
+      "online": 85,
       "boost_tier": 1,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1908,
-      "online": 77,
+      "online": 83,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1564,
-      "online": 288,
+      "online": 292,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -76,7 +76,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1489,
-      "online": 79,
+      "online": 81,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 83,
+      "online": 81,
       "boost_tier": 0,
       "vanity": null
     },
@@ -102,8 +102,8 @@
       "id": "1506953011778293881",
       "name": "Fade.Bot",
       "icon": "c89fb96ff2bf41286d7c0ac534739cea",
-      "members": 598,
-      "online": 10,
+      "members": 649,
+      "online": 9,
       "boost_tier": 1,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-07T14:56:04.391Z"
+  "updated_at": "2026-12-07T14:58:04.390Z"
 }
