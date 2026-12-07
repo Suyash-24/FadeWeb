@@ -1,19 +1,19 @@
 {
-  "servers": 105,
-  "members": 31231,
+  "servers": 106,
+  "members": 31233,
   "commands": 813,
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
   "latency_ms": 15,
-  "uptime_sec": 70320,
+  "uptime_sec": 70327,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "c13517780a82c429f6e9ae114d99bde4",
       "members": 5031,
-      "online": 136,
+      "online": 137,
       "boost_tier": 0,
       "vanity": "noor-e-ishq-the-light-of-love-1327176382995759154"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4723,
-      "online": 151,
+      "online": 152,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1544,
-      "online": 167,
+      "online": 168,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-07T05:19:56.911Z"
+  "updated_at": "2026-12-07T05:20:03.963Z"
 }
