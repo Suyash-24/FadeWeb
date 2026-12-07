@@ -1,19 +1,19 @@
 {
   "servers": 106,
-  "members": 32342,
+  "members": 32341,
   "commands": 813,
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 22,
-  "uptime_sec": 30121,
+  "latency_ms": 18,
+  "uptime_sec": 30241,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "c13517780a82c429f6e9ae114d99bde4",
       "members": 5022,
-      "online": 245,
+      "online": 249,
       "boost_tier": 0,
       "vanity": "noor-e-ishq-the-light-of-love-1327176382995759154"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 4162,
-      "online": 1152,
+      "online": 1154,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2117,
-      "online": 103,
+      "online": 112,
       "boost_tier": 1,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1908,
-      "online": 79,
+      "online": 75,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -66,8 +66,8 @@
       "id": "1547983798140936255",
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
-      "members": 1571,
-      "online": 240,
+      "members": 1570,
+      "online": 235,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -112,10 +112,10 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 464,
-      "online": 85,
+      "online": 82,
       "boost_tier": 3,
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-07T18:42:04.415Z"
+  "updated_at": "2026-12-07T18:44:04.414Z"
 }
