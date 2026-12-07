@@ -1,19 +1,19 @@
 {
-  "servers": 105,
-  "members": 31233,
+  "servers": 106,
+  "members": 31246,
   "commands": 813,
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
   "latency_ms": 15,
-  "uptime_sec": 79800,
+  "uptime_sec": 79808,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "c13517780a82c429f6e9ae114d99bde4",
       "members": 5029,
-      "online": 179,
+      "online": 180,
       "boost_tier": 0,
       "vanity": "noor-e-ishq-the-light-of-love-1327176382995759154"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4722,
-      "online": 222,
+      "online": 226,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -30,8 +30,8 @@
       "id": "1531891602568515704",
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
-      "members": 4160,
-      "online": 1116,
+      "members": 4159,
+      "online": 1115,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1549,
-      "online": 204,
+      "online": 201,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -103,7 +103,7 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 463,
-      "online": 88,
+      "online": 90,
       "boost_tier": 3,
       "vanity": "loveverse"
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-07T07:57:56.918Z"
+  "updated_at": "2026-12-07T07:58:04.885Z"
 }
