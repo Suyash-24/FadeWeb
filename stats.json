@@ -5,15 +5,15 @@
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 13081,
+  "latency_ms": 19,
+  "uptime_sec": 13201,
   "featured_servers": [
     {
       "id": "1327176382995759154",
       "name": "Noor-e-Ishq | The Light of Love!",
       "icon": "c13517780a82c429f6e9ae114d99bde4",
       "members": 5028,
-      "online": 244,
+      "online": 250,
       "boost_tier": 0,
       "vanity": "noor-e-ishq-the-light-of-love-1327176382995759154"
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4722,
-      "online": 296,
+      "online": 284,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 4162,
-      "online": 1163,
+      "online": 1157,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -40,7 +40,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2222,
-      "online": 44,
+      "online": 43,
       "boost_tier": 0,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2118,
-      "online": 79,
+      "online": 82,
       "boost_tier": 1,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1564,
-      "online": 276,
+      "online": 269,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -76,7 +76,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1489,
-      "online": 69,
+      "online": 68,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 92,
+      "online": 91,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 442,
-      "online": 68,
+      "online": 65,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-07T13:58:04.385Z"
+  "updated_at": "2026-12-07T14:00:04.385Z"
 }
