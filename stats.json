@@ -5,8 +5,8 @@
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 19,
-  "uptime_sec": 45961,
+  "latency_ms": 21,
+  "uptime_sec": 46081,
   "featured_servers": [
     {
       "id": "1455468179928387680",
@@ -22,7 +22,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2219,
-      "online": 55,
+      "online": 56,
       "boost_tier": 0,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1570,
-      "online": 108,
+      "online": 103,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -85,7 +85,7 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 465,
-      "online": 58,
+      "online": 60,
       "boost_tier": 3,
       "vanity": "loveverse"
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 442,
-      "online": 54,
+      "online": 55,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "KᕼᑌᗷI ᐯEᖇᔕE",
       "icon": "9a5995489beb438920d1027c5e60d1db",
       "members": 260,
-      "online": 47,
+      "online": 45,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-07T23:06:04.436Z"
+  "updated_at": "2026-12-07T23:08:04.435Z"
 }
