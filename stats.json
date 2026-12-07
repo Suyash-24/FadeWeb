@@ -5,8 +5,8 @@
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 46321,
+  "latency_ms": 17,
+  "uptime_sec": 46441,
   "featured_servers": [
     {
       "id": "1455468179928387680",
@@ -22,7 +22,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2219,
-      "online": 58,
+      "online": 57,
       "boost_tier": 0,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1570,
-      "online": 105,
+      "online": 107,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -112,10 +112,10 @@
       "name": "KᕼᑌᗷI ᐯEᖇᔕE",
       "icon": "9a5995489beb438920d1027c5e60d1db",
       "members": 260,
-      "online": 47,
+      "online": 46,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-07T23:12:04.436Z"
+  "updated_at": "2026-12-07T23:14:04.434Z"
 }
