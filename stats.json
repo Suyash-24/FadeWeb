@@ -5,15 +5,15 @@
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 26,
-  "uptime_sec": 52921,
+  "latency_ms": 25,
+  "uptime_sec": 53041,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4730,
-      "online": 96,
+      "online": 100,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -22,7 +22,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2218,
-      "online": 47,
+      "online": 48,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2115,
-      "online": 134,
+      "online": 136,
       "boost_tier": 1,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1571,
-      "online": 102,
+      "online": 100,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -112,10 +112,10 @@
       "name": "KᕼᑌᗷI ᐯEᖇᔕE",
       "icon": "9a5995489beb438920d1027c5e60d1db",
       "members": 261,
-      "online": 50,
+      "online": 48,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-08T01:02:04.454Z"
+  "updated_at": "2026-12-08T01:04:04.452Z"
 }
