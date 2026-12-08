@@ -1,12 +1,12 @@
 {
   "servers": 105,
-  "members": 22279,
+  "members": 22280,
   "commands": 827,
   "commands_base": 195,
   "subcommands": 632,
   "modules": 24,
-  "latency_ms": 15,
-  "uptime_sec": 6960,
+  "latency_ms": 17,
+  "uptime_sec": 7080,
   "featured_servers": [
     {
       "id": "1455468179928387680",
@@ -22,7 +22,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2218,
-      "online": 31,
+      "online": 32,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2119,
-      "online": 21,
+      "online": 22,
       "boost_tier": 1,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1908,
-      "online": 25,
+      "online": 27,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1579,
-      "online": 35,
+      "online": 34,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1488,
-      "online": 28,
+      "online": 30,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1246,
-      "online": 32,
+      "online": 36,
       "boost_tier": 0,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 376,
-      "online": 18,
+      "online": 17,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-08T08:37:14.830Z"
+  "updated_at": "2026-12-08T08:39:14.832Z"
 }
