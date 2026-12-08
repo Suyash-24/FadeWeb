@@ -5,15 +5,15 @@
   "commands_base": 189,
   "subcommands": 624,
   "modules": 24,
-  "latency_ms": 19,
-  "uptime_sec": 49201,
+  "latency_ms": 24,
+  "uptime_sec": 49321,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4730,
-      "online": 115,
+      "online": 117,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1570,
-      "online": 102,
+      "online": 103,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -67,7 +67,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 53,
+      "online": 52,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 442,
-      "online": 54,
+      "online": 53,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-08T00:00:04.443Z"
+  "updated_at": "2026-12-08T00:02:04.442Z"
 }
