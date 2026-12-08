@@ -5,8 +5,8 @@
   "commands_base": 195,
   "subcommands": 641,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 39720,
+  "latency_ms": 20,
+  "uptime_sec": 39840,
   "featured_servers": [
     {
       "id": "1455468179928387680",
@@ -22,7 +22,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2216,
-      "online": 21,
+      "online": 19,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2135,
-      "online": 33,
+      "online": 36,
       "boost_tier": 1,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1164,
-      "online": 17,
+      "online": 16,
       "boost_tier": 0,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 374,
-      "online": 11,
+      "online": 13,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "KᕼᑌᗷI ᐯEᖇᔕE",
       "icon": "9a5995489beb438920d1027c5e60d1db",
       "members": 261,
-      "online": 20,
+      "online": 21,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-08T23:11:17.128Z"
+  "updated_at": "2026-12-08T23:13:17.127Z"
 }
