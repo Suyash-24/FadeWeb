@@ -1,19 +1,19 @@
 {
-  "servers": 105,
+  "servers": 104,
   "members": 22332,
   "commands": 836,
   "commands_base": 195,
   "subcommands": 641,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 10800,
+  "latency_ms": 18,
+  "uptime_sec": 10826,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4729,
-      "online": 41,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -30,8 +30,8 @@
       "id": "1518657478114541610",
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
-      "members": 2122,
-      "online": 32,
+      "members": 2123,
+      "online": 29,
       "boost_tier": 1,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1588,
-      "online": 41,
+      "online": 38,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1488,
-      "online": 26,
+      "online": 27,
       "boost_tier": 0,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1164,
-      "online": 29,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 469,
-      "online": 35,
+      "online": 36,
       "boost_tier": 3,
       "vanity": "loveverse"
     },
@@ -103,7 +103,7 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 376,
-      "online": 26,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-08T15:09:17.074Z"
+  "updated_at": "2026-12-08T15:09:43.444Z"
 }
