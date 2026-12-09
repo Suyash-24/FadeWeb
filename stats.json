@@ -6,14 +6,14 @@
   "subcommands": 641,
   "modules": 24,
   "latency_ms": 17,
-  "uptime_sec": 1800,
+  "uptime_sec": 1920,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4741,
-      "online": 42,
+      "online": 34,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -22,7 +22,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2214,
-      "online": 36,
+      "online": 33,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2136,
-      "online": 32,
+      "online": 33,
       "boost_tier": 1,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1906,
-      "online": 38,
+      "online": 39,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1604,
-      "online": 35,
+      "online": 33,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -67,7 +67,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 32,
+      "online": 31,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 469,
-      "online": 41,
+      "online": 43,
       "boost_tier": 3,
       "vanity": "loveverse"
     },
@@ -103,7 +103,7 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 375,
-      "online": 22,
+      "online": 24,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "KᕼᑌᗷI ᐯEᖇᔕE",
       "icon": "9a5995489beb438920d1027c5e60d1db",
       "members": 262,
-      "online": 30,
+      "online": 32,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-09T13:48:03.085Z"
+  "updated_at": "2026-12-09T13:50:03.085Z"
 }
