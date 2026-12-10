@@ -1,19 +1,19 @@
 {
   "servers": 101,
-  "members": 23631,
+  "members": 23666,
   "commands": 837,
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 25,
-  "uptime_sec": 19560,
+  "uptime_sec": 19680,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4745,
-      "online": 22,
+      "online": 23,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,9 +40,18 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1907,
-      "online": 17,
+      "online": 19,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
+    },
+    {
+      "id": "1531891602568515704",
+      "name": "ChaiVerse Café™",
+      "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
+      "members": 1636,
+      "online": 12,
+      "boost_tier": 3,
+      "vanity": "chaiverse"
     },
     {
       "id": "1547983798140936255",
@@ -52,15 +61,6 @@
       "online": 28,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
-    },
-    {
-      "id": "1531891602568515704",
-      "name": "ChaiVerse Café™",
-      "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
-      "members": 1601,
-      "online": 12,
-      "boost_tier": 3,
-      "vanity": "chaiverse"
     },
     {
       "id": "1325449282123464817",
@@ -76,7 +76,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 27,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 441,
-      "online": 21,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-10T00:17:36.801Z"
+  "updated_at": "2026-12-10T00:19:36.801Z"
 }
