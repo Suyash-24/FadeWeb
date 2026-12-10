@@ -5,15 +5,15 @@
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
-  "latency_ms": 21,
-  "uptime_sec": 15240,
+  "latency_ms": 18,
+  "uptime_sec": 15360,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4751,
-      "online": 33,
+      "online": 30,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -22,7 +22,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3183,
-      "online": 49,
+      "online": 50,
       "boost_tier": 1,
       "vanity": "chaiverse-cafe-tm-1531891602568515704"
     },
@@ -31,7 +31,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2213,
-      "online": 23,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2149,
-      "online": 31,
+      "online": 34,
       "boost_tier": 3,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1653,
-      "online": 35,
+      "online": 37,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1483,
-      "online": 20,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 441,
-      "online": 23,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-10T23:48:48.981Z"
+  "updated_at": "2026-12-10T23:50:48.982Z"
 }
