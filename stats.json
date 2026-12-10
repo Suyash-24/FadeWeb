@@ -1,19 +1,19 @@
 {
   "servers": 100,
-  "members": 24668,
+  "members": 24667,
   "commands": 837,
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 16,
-  "uptime_sec": 35040,
+  "uptime_sec": 35160,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4746,
-      "online": 29,
+      "online": 36,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -22,7 +22,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 2651,
-      "online": 22,
+      "online": 18,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -57,8 +57,8 @@
       "id": "1547983798140936255",
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
-      "members": 1622,
-      "online": 40,
+      "members": 1621,
+      "online": 41,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1483,
-      "online": 21,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "NEXUS DEVELOPMENT",
       "icon": "1433588079b249dc91f2bf3394eeac7b",
       "members": 375,
-      "online": 20,
+      "online": 19,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-10T04:35:36.825Z"
+  "updated_at": "2026-12-10T04:37:36.820Z"
 }
