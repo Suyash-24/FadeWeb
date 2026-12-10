@@ -6,7 +6,7 @@
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 22,
-  "uptime_sec": 86994,
+  "uptime_sec": 87000,
   "featured_servers": [
     {
       "id": "1455468179928387680",
@@ -40,7 +40,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2141,
-      "online": 32,
+      "online": 33,
       "boost_tier": 1,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1654,
-      "online": 41,
+      "online": 42,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -103,7 +103,7 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 441,
-      "online": 29,
+      "online": 30,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-10T19:01:30.910Z"
+  "updated_at": "2026-12-10T19:01:36.905Z"
 }
