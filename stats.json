@@ -5,15 +5,15 @@
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 16680,
+  "latency_ms": 18,
+  "uptime_sec": 16800,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4751,
-      "online": 24,
+      "online": 25,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -22,7 +22,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3183,
-      "online": 49,
+      "online": 47,
       "boost_tier": 1,
       "vanity": "chaiverse-cafe-tm-1531891602568515704"
     },
@@ -31,7 +31,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2213,
-      "online": 23,
+      "online": 24,
       "boost_tier": 0,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1911,
-      "online": 20,
+      "online": 21,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1483,
-      "online": 22,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 25,
+      "online": 24,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-11T00:12:48.983Z"
+  "updated_at": "2026-12-11T00:14:48.984Z"
 }
