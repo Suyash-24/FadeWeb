@@ -6,7 +6,7 @@
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 16,
-  "uptime_sec": 87360,
+  "uptime_sec": 87480,
   "featured_servers": [
     {
       "id": "1455468179928387680",
@@ -31,7 +31,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2212,
-      "online": 27,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2150,
-      "online": 38,
+      "online": 35,
       "boost_tier": 3,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1680,
-      "online": 37,
+      "online": 38,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1483,
-      "online": 34,
+      "online": 31,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 531,
-      "online": 46,
+      "online": 47,
       "boost_tier": 1,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 441,
-      "online": 26,
+      "online": 27,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-11T19:50:49.124Z"
+  "updated_at": "2026-12-11T19:52:49.123Z"
 }
