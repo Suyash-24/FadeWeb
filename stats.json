@@ -6,7 +6,7 @@
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 15,
-  "uptime_sec": 87120,
+  "uptime_sec": 87240,
   "featured_servers": [
     {
       "id": "484876181833777153",
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4758,
-      "online": 39,
+      "online": 43,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,7 +40,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2269,
-      "online": 43,
+      "online": 41,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2155,
-      "online": 32,
+      "online": 30,
       "boost_tier": 3,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1479,
-      "online": 28,
+      "online": 25,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 485,
-      "online": 25,
+      "online": 23,
       "boost_tier": 3,
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-12T20:26:26.423Z"
+  "updated_at": "2026-12-12T20:28:26.428Z"
 }
