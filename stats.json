@@ -6,14 +6,14 @@
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 18,
-  "uptime_sec": 9120,
+  "uptime_sec": 9240,
   "featured_servers": [
     {
       "id": "484876181833777153",
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5985,
-      "online": 30,
+      "online": 38,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3216,
-      "online": 48,
+      "online": 49,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -40,7 +40,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2269,
-      "online": 27,
+      "online": 29,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -49,7 +49,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2211,
-      "online": 22,
+      "online": 24,
       "boost_tier": 0,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2156,
-      "online": 38,
+      "online": 40,
       "boost_tier": 3,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1163,
-      "online": 24,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-12T23:28:08.369Z"
+  "updated_at": "2026-12-12T23:30:08.371Z"
 }
