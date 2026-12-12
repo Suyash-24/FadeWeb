@@ -5,8 +5,8 @@
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 7680,
+  "latency_ms": 17,
+  "uptime_sec": 7800,
   "featured_servers": [
     {
       "id": "484876181833777153",
@@ -40,7 +40,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2269,
-      "online": 39,
+      "online": 38,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2157,
-      "online": 40,
+      "online": 42,
       "boost_tier": 3,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-12T23:04:08.365Z"
+  "updated_at": "2026-12-12T23:06:08.364Z"
 }
