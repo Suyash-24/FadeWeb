@@ -5,15 +5,15 @@
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
-  "latency_ms": 16,
-  "uptime_sec": 7320,
+  "latency_ms": 17,
+  "uptime_sec": 7440,
   "featured_servers": [
     {
       "id": "484876181833777153",
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5985,
-      "online": 16,
+      "online": 31,
       "boost_tier": 0,
       "vanity": null
     },
@@ -22,7 +22,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4758,
-      "online": 34,
+      "online": 35,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,7 +40,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2269,
-      "online": 36,
+      "online": 40,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-12T22:58:08.363Z"
+  "updated_at": "2026-12-12T23:00:08.364Z"
 }
