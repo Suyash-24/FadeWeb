@@ -5,15 +5,15 @@
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 15120,
+  "latency_ms": 19,
+  "uptime_sec": 15240,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4754,
-      "online": 28,
+      "online": 29,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,7 +40,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2148,
-      "online": 43,
+      "online": 40,
       "boost_tier": 3,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1483,
-      "online": 20,
+      "online": 19,
       "boost_tier": 0,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 23,
+      "online": 24,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 531,
-      "online": 48,
+      "online": 49,
       "boost_tier": 1,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 441,
-      "online": 23,
+      "online": 26,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-12T00:26:26.279Z"
+  "updated_at": "2026-12-12T00:28:26.280Z"
 }
