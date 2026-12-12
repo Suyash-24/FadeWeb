@@ -5,15 +5,15 @@
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
-  "latency_ms": 34,
-  "uptime_sec": 16560,
+  "latency_ms": 19,
+  "uptime_sec": 16680,
   "featured_servers": [
     {
       "id": "1455468179928387680",
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4754,
-      "online": 31,
+      "online": 29,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -22,7 +22,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3201,
-      "online": 49,
+      "online": 50,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -31,7 +31,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2212,
-      "online": 26,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2149,
-      "online": 34,
+      "online": 39,
       "boost_tier": 3,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 1680,
-      "online": 32,
+      "online": 33,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -76,7 +76,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1243,
-      "online": 24,
+      "online": 25,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 531,
-      "online": 48,
+      "online": 49,
       "boost_tier": 1,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "ᥫ᭡ 𝐋𝐨𝐯𝐞𝐕𝐞𝐫𝐬𝐞   | chilling • social • dating • Vc • hang",
       "icon": "a_1ca8285c500bc69866f572fa8a5f265e",
       "members": 482,
-      "online": 24,
+      "online": 25,
       "boost_tier": 3,
       "vanity": "loveverse"
     },
@@ -112,10 +112,10 @@
       "name": "Raahat™ 🌷 | Closed",
       "icon": "f830f7418a1b83132b0825c2a8ece8e8",
       "members": 441,
-      "online": 28,
+      "online": 27,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-12T00:50:26.280Z"
+  "updated_at": "2026-12-12T00:52:26.280Z"
 }
