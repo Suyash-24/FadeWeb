@@ -1,12 +1,12 @@
 {
-  "servers": 103,
-  "members": 32284,
+  "servers": 104,
+  "members": 32296,
   "commands": 837,
   "commands_base": 195,
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 17,
-  "uptime_sec": 29400,
+  "uptime_sec": 29406,
   "featured_servers": [
     {
       "id": "484876181833777153",
@@ -40,7 +40,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2268,
-      "online": 34,
+      "online": 36,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -76,7 +76,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1479,
-      "online": 27,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-13T05:06:08.399Z"
+  "updated_at": "2026-12-13T05:06:15.323Z"
 }
