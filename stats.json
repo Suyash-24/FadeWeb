@@ -6,7 +6,7 @@
   "subcommands": 642,
   "modules": 24,
   "latency_ms": 17,
-  "uptime_sec": 26040,
+  "uptime_sec": 26160,
   "featured_servers": [
     {
       "id": "484876181833777153",
@@ -31,7 +31,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3218,
-      "online": 46,
+      "online": 42,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -58,7 +58,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2158,
-      "online": 35,
+      "online": 36,
       "boost_tier": 3,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1479,
-      "online": 25,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1246,
-      "online": 29,
+      "online": 25,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-13T04:10:08.394Z"
+  "updated_at": "2026-12-13T04:12:08.399Z"
 }
