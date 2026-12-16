@@ -1,12 +1,12 @@
 {
-  "servers": 107,
-  "members": 32970,
+  "servers": 108,
+  "members": 33076,
   "commands": 848,
   "commands_base": 196,
   "subcommands": 652,
   "modules": 24,
   "latency_ms": 15,
-  "uptime_sec": 77880,
+  "uptime_sec": 77885,
   "featured_servers": [
     {
       "id": "484876181833777153",
@@ -40,7 +40,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2233,
-      "online": 35,
+      "online": 32,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-16T17:33:32.337Z"
+  "updated_at": "2026-12-16T17:33:37.925Z"
 }
