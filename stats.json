@@ -5,8 +5,8 @@
   "commands_base": 196,
   "subcommands": 652,
   "modules": 24,
-  "latency_ms": 15,
-  "uptime_sec": 17040,
+  "latency_ms": 17,
+  "uptime_sec": 17160,
   "featured_servers": [
     {
       "id": "484876181833777153",
@@ -49,7 +49,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2208,
-      "online": 23,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2172,
-      "online": 37,
+      "online": 36,
       "boost_tier": 3,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 543,
-      "online": 46,
+      "online": 47,
       "boost_tier": 1,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": "loveverse"
     }
   ],
-  "updated_at": "2026-12-16T00:39:32.258Z"
+  "updated_at": "2026-12-16T00:41:32.259Z"
 }
