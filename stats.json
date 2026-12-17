@@ -5,15 +5,15 @@
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 19200,
+  "latency_ms": 19,
+  "uptime_sec": 19320,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21348,
-      "online": 41,
+      "online": 47,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4803,
-      "online": 26,
+      "online": 29,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -67,7 +67,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2174,
-      "online": 39,
+      "online": 34,
       "boost_tier": 3,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1473,
-      "online": 23,
+      "online": 24,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1256,
-      "online": 27,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-17T23:50:04.606Z"
+  "updated_at": "2026-12-17T23:52:04.601Z"
 }
