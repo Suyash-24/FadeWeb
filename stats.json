@@ -5,8 +5,8 @@
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 15,
-  "uptime_sec": 11160,
+  "latency_ms": 17,
+  "uptime_sec": 11280,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -31,7 +31,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4804,
-      "online": 41,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2205,
-      "online": 34,
+      "online": 33,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1473,
-      "online": 26,
+      "online": 25,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-17T21:36:04.593Z"
+  "updated_at": "2026-12-17T21:38:04.592Z"
 }
