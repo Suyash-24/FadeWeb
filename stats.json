@@ -1,19 +1,19 @@
 {
-  "servers": 107,
-  "members": 54961,
+  "servers": 108,
+  "members": 55094,
   "commands": 860,
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 52080,
+  "latency_ms": 19,
+  "uptime_sec": 52180,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21398,
-      "online": 40,
+      "online": 46,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™│Social • Chill • Singing• Giveaways",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4813,
-      "online": 36,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3307,
-      "online": 47,
+      "online": 49,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -48,8 +48,8 @@
       "id": "1547983798140936255",
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
-      "members": 2234,
-      "online": 41,
+      "members": 2235,
+      "online": 43,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2203,
-      "online": 28,
+      "online": 27,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-18T19:37:44.215Z"
+  "updated_at": "2026-12-18T19:39:25.080Z"
 }
