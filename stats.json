@@ -5,8 +5,8 @@
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 15,
-  "uptime_sec": 63000,
+  "latency_ms": 22,
+  "uptime_sec": 63120,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -22,7 +22,7 @@
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5988,
-      "online": 9,
+      "online": 8,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4817,
-      "online": 26,
+      "online": 22,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3323,
-      "online": 46,
+      "online": 49,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2200,
-      "online": 31,
+      "online": 30,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2170,
-      "online": 32,
+      "online": 37,
       "boost_tier": 2,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-19T23:08:05.044Z"
+  "updated_at": "2026-12-19T23:10:05.045Z"
 }
