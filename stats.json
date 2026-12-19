@@ -5,8 +5,8 @@
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 16,
-  "uptime_sec": 68400,
+  "latency_ms": 17,
+  "uptime_sec": 68520,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3306,
-      "online": 47,
+      "online": 46,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -67,7 +67,7 @@
       "name": "🌹 BLACK ROSE • #2.500",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2172,
-      "online": 33,
+      "online": 37,
       "boost_tier": 2,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 543,
-      "online": 50,
+      "online": 49,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-19T00:09:44.257Z"
+  "updated_at": "2026-12-19T00:11:44.245Z"
 }
