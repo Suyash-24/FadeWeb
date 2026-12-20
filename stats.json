@@ -6,14 +6,14 @@
   "subcommands": 660,
   "modules": 24,
   "latency_ms": 17,
-  "uptime_sec": 58080,
+  "uptime_sec": 58200,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21448,
-      "online": 43,
+      "online": 42,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -22,7 +22,7 @@
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5988,
-      "online": 44,
+      "online": 43,
       "boost_tier": 0,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3333,
-      "online": 48,
+      "online": 45,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2228,
-      "online": 34,
+      "online": 32,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2197,
-      "online": 31,
+      "online": 26,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-20T22:00:57.049Z"
+  "updated_at": "2026-12-20T22:02:57.046Z"
 }
