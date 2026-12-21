@@ -6,7 +6,7 @@
   "subcommands": 660,
   "modules": 24,
   "latency_ms": 19,
-  "uptime_sec": 65280,
+  "uptime_sec": 65400,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2228,
-      "online": 36,
+      "online": 33,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2197,
-      "online": 26,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2185,
-      "online": 36,
+      "online": 41,
       "boost_tier": 2,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1471,
-      "online": 19,
+      "online": 20,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-21T00:00:57.068Z"
+  "updated_at": "2026-12-21T00:02:57.069Z"
 }
