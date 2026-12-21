@@ -1,12 +1,12 @@
 {
   "servers": 112,
-  "members": 55415,
+  "members": 55414,
   "commands": 860,
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 20,
-  "uptime_sec": 48240,
+  "latency_ms": 22,
+  "uptime_sec": 48360,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -22,7 +22,7 @@
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5989,
-      "online": 43,
+      "online": 44,
       "boost_tier": 0,
       "vanity": null
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3360,
-      "online": 42,
+      "online": 44,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2228,
-      "online": 41,
+      "online": 43,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2193,
-      "online": 31,
+      "online": 30,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2192,
-      "online": 31,
+      "online": 27,
       "boost_tier": 2,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 544,
-      "online": 50,
+      "online": 48,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-21T19:55:40.393Z"
+  "updated_at": "2026-12-21T19:57:40.394Z"
 }
