@@ -1,12 +1,12 @@
 {
   "servers": 112,
-  "members": 55507,
+  "members": 55506,
   "commands": 860,
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 56400,
+  "latency_ms": 19,
+  "uptime_sec": 56520,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3385,
-      "online": 48,
+      "online": 50,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -49,7 +49,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2212,
-      "online": 37,
+      "online": 33,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -84,8 +84,8 @@
       "id": "1325449282123464817",
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
-      "members": 1466,
-      "online": 24,
+      "members": 1465,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1262,
-      "online": 23,
+      "online": 26,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-22T22:36:40.086Z"
+  "updated_at": "2026-12-22T22:38:40.079Z"
 }
