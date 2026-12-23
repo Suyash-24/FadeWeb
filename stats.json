@@ -5,15 +5,15 @@
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 19,
-  "uptime_sec": 62400,
+  "latency_ms": 22,
+  "uptime_sec": 62520,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21491,
-      "online": 45,
+      "online": 44,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -58,7 +58,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2197,
-      "online": 35,
+      "online": 31,
       "boost_tier": 2,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2189,
-      "online": 25,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1262,
-      "online": 22,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-23T00:16:40.091Z"
+  "updated_at": "2026-12-23T00:18:40.094Z"
 }
