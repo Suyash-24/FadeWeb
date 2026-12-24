@@ -1,19 +1,19 @@
 {
-  "servers": 112,
-  "members": 55553,
+  "servers": 113,
+  "members": 55556,
   "commands": 861,
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
   "latency_ms": 17,
-  "uptime_sec": 3600,
+  "uptime_sec": 3608,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21537,
-      "online": 42,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4844,
-      "online": 39,
+      "online": 38,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2170,
-      "online": 39,
+      "online": 41,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1460,
-      "online": 27,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-24T17:09:17.549Z"
+  "updated_at": "2026-12-24T17:09:25.539Z"
 }
