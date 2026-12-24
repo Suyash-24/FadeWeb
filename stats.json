@@ -1,19 +1,19 @@
 {
   "servers": 112,
-  "members": 55536,
+  "members": 55537,
   "commands": 860,
   "commands_base": 200,
   "subcommands": 660,
   "modules": 24,
   "latency_ms": 20,
-  "uptime_sec": 86640,
+  "uptime_sec": 86760,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
-      "members": 21519,
-      "online": 37,
+      "members": 21520,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4839,
-      "online": 37,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3397,
-      "online": 41,
+      "online": 45,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2175,
-      "online": 34,
+      "online": 38,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -76,7 +76,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1895,
-      "online": 27,
+      "online": 22,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1460,
-      "online": 25,
+      "online": 26,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-24T07:48:03.991Z"
+  "updated_at": "2026-12-24T07:50:03.992Z"
 }
