@@ -5,15 +5,15 @@
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 37440,
+  "latency_ms": 18,
+  "uptime_sec": 37560,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21554,
-      "online": 44,
+      "online": 41,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3403,
-      "online": 44,
+      "online": 48,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2217,
-      "online": 33,
+      "online": 34,
       "boost_tier": 3,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-25T21:28:15.734Z"
+  "updated_at": "2026-12-25T21:30:15.735Z"
 }
