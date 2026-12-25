@@ -5,15 +5,15 @@
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 16,
-  "uptime_sec": 3240,
+  "latency_ms": 17,
+  "uptime_sec": 3360,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21544,
-      "online": 39,
+      "online": 44,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -22,7 +22,7 @@
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5989,
-      "online": 50,
+      "online": 49,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4841,
-      "online": 33,
+      "online": 32,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2214,
-      "online": 28,
+      "online": 26,
       "boost_tier": 2,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2181,
-      "online": 34,
+      "online": 32,
       "boost_tier": 0,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1895,
-      "online": 34,
+      "online": 35,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1460,
-      "online": 28,
+      "online": 27,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1268,
-      "online": 26,
+      "online": 27,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-25T11:58:15.689Z"
+  "updated_at": "2026-12-25T12:00:15.695Z"
 }
