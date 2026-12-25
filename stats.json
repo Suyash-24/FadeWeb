@@ -1,19 +1,19 @@
 {
   "servers": 114,
-  "members": 55630,
+  "members": 55629,
   "commands": 861,
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 42960,
+  "latency_ms": 16,
+  "uptime_sec": 43080,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21553,
-      "online": 41,
+      "online": 42,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4845,
-      "online": 27,
+      "online": 31,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2219,
-      "online": 33,
+      "online": 37,
       "boost_tier": 3,
       "vanity": null
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2180,
-      "online": 34,
+      "online": 30,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2172,
-      "online": 37,
+      "online": 32,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1457,
-      "online": 23,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1268,
-      "online": 24,
+      "online": 25,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-25T23:00:15.747Z"
+  "updated_at": "2026-12-25T23:02:15.745Z"
 }
