@@ -6,14 +6,14 @@
   "subcommands": 660,
   "modules": 24,
   "latency_ms": 16,
-  "uptime_sec": 31080,
+  "uptime_sec": 31200,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21544,
-      "online": 41,
+      "online": 44,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2181,
-      "online": 25,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1268,
-      "online": 23,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 547,
-      "online": 47,
+      "online": 48,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-25T00:47:17.614Z"
+  "updated_at": "2026-12-25T00:49:17.617Z"
 }
