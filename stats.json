@@ -5,8 +5,8 @@
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 16,
-  "uptime_sec": 65160,
+  "latency_ms": 17,
+  "uptime_sec": 65280,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4847,
-      "online": 37,
+      "online": 36,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2224,
-      "online": 34,
+      "online": 35,
       "boost_tier": 3,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1895,
-      "online": 26,
+      "online": 23,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1456,
-      "online": 21,
+      "online": 19,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": ".⋆CUPID  ♡🌷 Social • Gaming • Chilling • Fun .ᐟ.ᐟ 𖾕𖾝𖽙𖾟",
       "icon": "a_5b1d2d4cbe4f145f6bf18d8c9432698f",
       "members": 552,
-      "online": 45,
+      "online": 44,
       "boost_tier": 1,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-26T05:10:15.789Z"
+  "updated_at": "2026-12-26T05:12:15.784Z"
 }
