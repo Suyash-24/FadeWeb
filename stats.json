@@ -5,15 +5,15 @@
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 47040,
+  "latency_ms": 16,
+  "uptime_sec": 47160,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21553,
-      "online": 45,
+      "online": 44,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4845,
-      "online": 21,
+      "online": 24,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2180,
-      "online": 26,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2172,
-      "online": 35,
+      "online": 36,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -85,7 +85,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1457,
-      "online": 23,
+      "online": 24,
       "boost_tier": 0,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1161,
-      "online": 24,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-26T00:08:15.751Z"
+  "updated_at": "2026-12-26T00:10:15.754Z"
 }
