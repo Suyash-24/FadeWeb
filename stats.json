@@ -5,15 +5,15 @@
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 40560,
+  "latency_ms": 16,
+  "uptime_sec": 40680,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21576,
-      "online": 42,
+      "online": 44,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3423,
-      "online": 45,
+      "online": 46,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -76,7 +76,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1888,
-      "online": 15,
+      "online": 16,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -103,7 +103,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1272,
-      "online": 24,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-27T22:58:02.435Z"
+  "updated_at": "2026-12-27T23:00:02.439Z"
 }
