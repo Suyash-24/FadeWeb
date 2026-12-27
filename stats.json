@@ -1,19 +1,19 @@
 {
   "servers": 116,
-  "members": 57515,
+  "members": 57518,
   "commands": 861,
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 21,
-  "uptime_sec": 81600,
+  "latency_ms": 17,
+  "uptime_sec": 81720,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21568,
-      "online": 38,
+      "online": 36,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -22,7 +22,7 @@
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5989,
-      "online": 10,
+      "online": 11,
       "boost_tier": 0,
       "vanity": null
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2246,
-      "online": 25,
+      "online": 27,
       "boost_tier": 3,
       "vanity": "blackrosee"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2176,
-      "online": 19,
+      "online": 18,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2164,
-      "online": 37,
+      "online": 40,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -85,7 +85,7 @@
       "name": "✦ Sunset Valley || Hangout • Social • Chill • Dating •",
       "icon": "fa6ffc0ab5489dc52fd416f2d6681a08",
       "members": 1542,
-      "online": 33,
+      "online": 35,
       "boost_tier": 0,
       "vanity": null
     },
@@ -112,10 +112,10 @@
       "name": "𝘿𝘼𝙍𝙆 𝙀𝙍𝘼 !!",
       "icon": "ee7438e20741d24bf8b029f3ec52f51b",
       "members": 1161,
-      "online": 20,
+      "online": 19,
       "boost_tier": 0,
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-27T10:13:29.101Z"
+  "updated_at": "2026-12-27T10:15:29.100Z"
 }
