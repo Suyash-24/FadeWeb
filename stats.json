@@ -5,15 +5,15 @@
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 17,
-  "uptime_sec": 49200,
+  "latency_ms": 18,
+  "uptime_sec": 49320,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21562,
-      "online": 44,
+      "online": 47,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4875,
-      "online": 28,
+      "online": 26,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2236,
-      "online": 38,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "blackrosee"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2177,
-      "online": 24,
+      "online": 26,
       "boost_tier": 0,
       "vanity": null
     },
@@ -85,7 +85,7 @@
       "name": "✦ Sunset Valley || Hangout • Social • Chill • Dating •",
       "icon": "fa6ffc0ab5489dc52fd416f2d6681a08",
       "members": 1538,
-      "online": 24,
+      "online": 25,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1456,
-      "online": 19,
+      "online": 20,
       "boost_tier": 0,
       "vanity": null
     },
@@ -103,7 +103,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1268,
-      "online": 20,
+      "online": 21,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-27T01:13:29.052Z"
+  "updated_at": "2026-12-27T01:15:29.053Z"
 }
