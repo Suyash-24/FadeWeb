@@ -1,12 +1,12 @@
 {
   "servers": 118,
-  "members": 57677,
+  "members": 57676,
   "commands": 861,
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 33,
-  "uptime_sec": 41520,
+  "latency_ms": 26,
+  "uptime_sec": 41760,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4889,
-      "online": 25,
+      "online": 32,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2275,
-      "online": 38,
+      "online": 40,
       "boost_tier": 3,
       "vanity": "blackrosee"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2170,
-      "online": 30,
+      "online": 31,
       "boost_tier": 0,
       "vanity": null
     },
@@ -76,7 +76,7 @@
       "name": "𝑩𝟒𝑼™ | 𝑫𝒂𝒕𝒊𝒏𝒈 • 𝑯𝒂𝒏𝒈𝒐𝒖𝒕 • 𝑽𝒊𝒃𝒆𝒔 • 𝑪𝒉𝒊𝒍\ud835",
       "icon": "75016dfb49775803dee29431a97dd06d",
       "members": 1887,
-      "online": 15,
+      "online": 11,
       "boost_tier": 0,
       "vanity": "b4u-tm-dating-hangout-vibes-chill-1550992035400388639"
     },
@@ -85,7 +85,7 @@
       "name": "✦ Sunset Valley || Hangout • Social • Chill • Dating •",
       "icon": "fa6ffc0ab5489dc52fd416f2d6681a08",
       "members": 1545,
-      "online": 20,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1455,
-      "online": 23,
+      "online": 22,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-28T23:36:30.403Z"
+  "updated_at": "2026-12-28T23:40:30.403Z"
 }
