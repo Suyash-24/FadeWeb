@@ -6,7 +6,7 @@
   "subcommands": 660,
   "modules": 24,
   "latency_ms": 19,
-  "uptime_sec": 45600,
+  "uptime_sec": 45720,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4880,
-      "online": 30,
+      "online": 27,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2260,
-      "online": 35,
+      "online": 36,
       "boost_tier": 3,
       "vanity": "blackrosee"
     },
@@ -58,7 +58,7 @@
       "name": "Kyzami 🪭#3K",
       "icon": "9edf5b726d13cb41300f38634c12713b",
       "members": 2172,
-      "online": 33,
+      "online": 31,
       "boost_tier": 0,
       "vanity": null
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2162,
-      "online": 31,
+      "online": 30,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -85,7 +85,7 @@
       "name": "✦ Sunset Valley || Hangout • Social • Chill • Dating •",
       "icon": "fa6ffc0ab5489dc52fd416f2d6681a08",
       "members": 1541,
-      "online": 22,
+      "online": 23,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-28T00:22:02.439Z"
+  "updated_at": "2026-12-28T00:24:02.437Z"
 }
