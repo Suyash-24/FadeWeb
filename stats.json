@@ -1,12 +1,12 @@
 {
   "servers": 117,
-  "members": 57597,
+  "members": 57596,
   "commands": 861,
   "commands_base": 201,
   "subcommands": 660,
   "modules": 24,
-  "latency_ms": 18,
-  "uptime_sec": 70320,
+  "latency_ms": 16,
+  "uptime_sec": 70440,
   "featured_servers": [
     {
       "id": "1532236460617367583",
@@ -22,7 +22,7 @@
       "name": "Dope Society",
       "icon": "0b67b82f5791c290db43f5f1d90da43b",
       "members": 5989,
-      "online": 44,
+      "online": 45,
       "boost_tier": 0,
       "vanity": null
     },
@@ -31,7 +31,7 @@
       "name": "Nightwaves™ | Chilling Indian Community • Hindi • Active • Fun •",
       "icon": "a_4803ea167363ed35e78145bf4d5c502a",
       "members": 4881,
-      "online": 36,
+      "online": 39,
       "boost_tier": 3,
       "vanity": "nightwaves"
     },
@@ -40,7 +40,7 @@
       "name": "ChaiVerse Café™",
       "icon": "a_73f42b17b8aedf8b25d169ed4582dd22",
       "members": 3425,
-      "online": 42,
+      "online": 43,
       "boost_tier": 3,
       "vanity": "chaiverse"
     },
@@ -48,8 +48,8 @@
       "id": "1518657478114541610",
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
-      "members": 2266,
-      "online": 27,
+      "members": 2265,
+      "online": 26,
       "boost_tier": 3,
       "vanity": "blackrosee"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2160,
-      "online": 34,
+      "online": 32,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -85,7 +85,7 @@
       "name": "✦ Sunset Valley || Hangout • Social • Chill • Dating •",
       "icon": "fa6ffc0ab5489dc52fd416f2d6681a08",
       "members": 1540,
-      "online": 31,
+      "online": 30,
       "boost_tier": 0,
       "vanity": null
     },
@@ -94,7 +94,7 @@
       "name": "Raahat™ 🌷 •  Lounge  •  Community  •  Vcs  •  Pfps  •  Banners ",
       "icon": "29aaee37a5b6bffe9f4cb172aeaebdaa",
       "members": 1456,
-      "online": 27,
+      "online": 28,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-28T07:14:02.482Z"
+  "updated_at": "2026-12-28T07:16:02.486Z"
 }
