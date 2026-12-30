@@ -6,14 +6,14 @@
   "subcommands": 668,
   "modules": 24,
   "latency_ms": 17,
-  "uptime_sec": 21120,
+  "uptime_sec": 21240,
   "featured_servers": [
     {
       "id": "1532236460617367583",
       "name": "Lafs™  | Indian﹒Chill﹒Pfp﹒Social﹒Games﹒Hangout",
       "icon": "a_dcc7cd4cd93a37429b956980378fa05a",
       "members": 21565,
-      "online": 46,
+      "online": 49,
       "boost_tier": 3,
       "vanity": "lafs"
     },
@@ -49,7 +49,7 @@
       "name": "🌹 BLACK ROSE • #3k",
       "icon": "d0a0b5dc619810ef0331701e4ce18e21",
       "members": 2287,
-      "online": 33,
+      "online": 37,
       "boost_tier": 3,
       "vanity": "blackrosee"
     },
@@ -67,7 +67,7 @@
       "name": "musafir cafe | Social  .  Chilling  .  Hangout",
       "icon": "a_aa432dc04c48739ba47c0c0187d17c3f",
       "members": 2148,
-      "online": 33,
+      "online": 35,
       "boost_tier": 3,
       "vanity": "musafir-cafe"
     },
@@ -103,7 +103,7 @@
       "name": "Play4win・Lounge・Community・Gaming・Chill・Hangout !!",
       "icon": "7b9c30d12365701f5e3f67b60c9f89b1",
       "members": 1273,
-      "online": 32,
+      "online": 30,
       "boost_tier": 0,
       "vanity": null
     },
@@ -117,5 +117,5 @@
       "vanity": null
     }
   ],
-  "updated_at": "2026-12-30T00:48:20.593Z"
+  "updated_at": "2026-12-30T00:50:20.595Z"
 }
