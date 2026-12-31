@@ -314,12 +314,17 @@ function loadInitialStudioData() {
 
 export default function EmbedApp() {
   const initialStudio = useMemo(() => loadInitialStudioData(), []);
-  const { stats } = useLiveStats();
+  const stats = useLiveStats();
   const shareApiBase = useMemo(() => {
     const explicit = (import.meta.env.VITE_BUILDER_SHARE_API || '').trim().replace(/\/+$/, '');
     if (explicit) return explicit;
-    return stats.liveUrl ? stats.liveUrl.replace(/\/+$/, '') : '';
-  }, [stats.liveUrl]);
+    if (!stats?.liveUrl) return '';
+    try {
+      return new URL(stats.liveUrl).origin;
+    } catch {
+      return '';
+    }
+  }, [stats?.liveUrl]);
 
   const [draftsByPreset, setDraftsByPreset] = useState(initialStudio.drafts);
   const [activePresetId, setActivePresetId] = useState(initialStudio.activePresetId);
