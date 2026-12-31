@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const GITHUB_RAW_API =
-  'https://api.github.com/repos/Suyash-24/FadeWeb/contents/stats.json?ref=main';
+const GITHUB_RAW_STATS_URL =
+  'https://raw.githubusercontent.com/Suyash-24/FadeWeb/main/stats.json';
 
 export const DEFAULT_STATS = {
   servers: 105,
@@ -127,9 +127,7 @@ export function useLiveStats({ pollMs = 20000 } = {}) {
         }
       }
 
-      const gh = await fetchJson(`${GITHUB_RAW_API}&_=${Date.now()}`, {
-        Accept: 'application/vnd.github.v3.raw',
-      });
+      const gh = await fetchJson(`${GITHUB_RAW_STATS_URL}?_=${Date.now()}`);
       apply(gh);
 
       if (activeLiveUrl) {
@@ -149,9 +147,7 @@ export function useLiveStats({ pollMs = 20000 } = {}) {
           return;
         }
       }
-      const gh = await fetchJson(`${GITHUB_RAW_API}&_=${Date.now()}`, {
-        Accept: 'application/vnd.github.v3.raw',
-      });
+      const gh = await fetchJson(`${GITHUB_RAW_STATS_URL}?_=${Date.now()}`);
       if (gh) apply(gh);
     }, pollMs);
 

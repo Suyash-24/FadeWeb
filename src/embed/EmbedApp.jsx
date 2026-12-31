@@ -1909,7 +1909,7 @@ export default function EmbedApp() {
               exit={{ opacity: 0, scale: 0.97, y: 8 }}
               className="flex max-h-[85vh] w-full max-w-4xl flex-col overflow-hidden rounded-[28px] border border-[#eff0f4] bg-white text-[#111111] shadow-[0_32px_70px_rgba(17,19,29,0.28)]"
             >
-              <div className="flex items-center justify-between gap-3 border-b border-[#eff0f4] p-5 sm:px-6">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#eff0f4] p-5 sm:px-6">
                 <div>
                   <h3 className="text-[20px] font-medium tracking-[-0.03em]">
                     {ALL_TEMPLATES.length} Builder Templates
@@ -1928,7 +1928,7 @@ export default function EmbedApp() {
                 </button>
               </div>
 
-              <div className="border-b border-[#eff0f4] bg-[#fafafc] px-5 py-3.5 sm:px-6 space-y-3">
+              <div className="shrink-0 space-y-3 border-b border-[#eff0f4] bg-[#fafafc] px-5 py-3.5 sm:px-6">
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b8ba1]" />
                   <input
@@ -1958,41 +1958,43 @@ export default function EmbedApp() {
                 </div>
               </div>
 
-              <div className="grid flex-1 grid-cols-1 gap-4 overflow-y-auto p-5 sm:grid-cols-2 lg:grid-cols-3 sm:p-6 bg-[#f7f7fa]">
-                {filteredTemplates.map((tpl) => {
-                  const isActive = tpl.id === activePresetId;
-                  const metaLabel =
-                    tpl.state.mode === 'card'
-                      ? `V2 · ${tpl.state.blocks?.length || 0} BLOCKS`
-                      : `EMBED · ${tpl.state.fields?.length || 0} FIELDS`;
-                  return (
-                    <button
-                      key={tpl.id}
-                      type="button"
-                      onClick={() => handleLoadTemplate(tpl)}
-                      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white text-left transition-all cursor-pointer ${
-                        isActive
-                          ? 'border-[#111111] ring-2 ring-[#111111]/10'
-                          : 'border-[#e6e7ef] hover:border-[#111111] hover:shadow-[0_14px_30px_rgba(17,19,29,0.08)]'
-                      }`}
-                    >
-                      <TemplateMiniPreview template={tpl} />
-                      <div className="flex items-center justify-between gap-2 border-t border-[#eff0f4] px-3.5 py-3">
-                        <div className="min-w-0">
-                          <div className="truncate text-[13.5px] font-semibold text-[#111111]">
-                            {tpl.label}
+              <div className="min-h-0 flex-1 overflow-y-auto bg-[#f7f7fa] p-5 sm:p-6">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredTemplates.map((tpl) => {
+                    const isActive = tpl.id === activePresetId;
+                    const metaLabel =
+                      tpl.state.mode === 'card'
+                        ? `V2 · ${tpl.state.blocks?.length || 0} BLOCKS`
+                        : `EMBED · ${tpl.state.fields?.length || 0} FIELDS`;
+                    return (
+                      <button
+                        key={tpl.id}
+                        type="button"
+                        onClick={() => handleLoadTemplate(tpl)}
+                        className={`group flex w-full flex-col overflow-hidden rounded-2xl border bg-white text-left transition-all cursor-pointer ${
+                          isActive
+                            ? 'border-[#111111] ring-2 ring-[#111111]/10'
+                            : 'border-[#e6e7ef] hover:border-[#111111] hover:shadow-[0_14px_30px_rgba(17,19,29,0.08)]'
+                        }`}
+                      >
+                        <TemplateMiniPreview template={tpl} />
+                        <div className="flex w-full shrink-0 items-center justify-between gap-2 border-t border-[#eff0f4] px-3.5 py-3">
+                          <div className="min-w-0">
+                            <div className="truncate text-[13.5px] font-semibold text-[#111111]">
+                              {tpl.label}
+                            </div>
+                            <div className="mt-0.5 truncate font-mono-tech text-[10px] uppercase tracking-[0.04em] text-[#71718a]">
+                              {metaLabel} · {tpl.category}
+                            </div>
                           </div>
-                          <div className="mt-0.5 truncate font-mono-tech text-[10px] uppercase tracking-[0.04em] text-[#71718a]">
-                            {metaLabel} · {tpl.category}
-                          </div>
+                          <span className="shrink-0 text-[11.5px] font-medium text-[#5b5b74] group-hover:text-[#111111]">
+                            Load →
+                          </span>
                         </div>
-                        <span className="shrink-0 text-[11.5px] font-medium text-[#5b5b74] group-hover:text-[#111111]">
-                          Load →
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </motion.div>
           </motion.div>

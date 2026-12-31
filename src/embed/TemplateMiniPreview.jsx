@@ -26,7 +26,7 @@ export default function TemplateMiniPreview({ template }) {
   if (isCard) {
     const blocks = (st.blocks || []).slice(0, 5);
     return (
-      <div className="relative h-[126px] w-full overflow-hidden rounded-t-[15px] bg-[#1b1c22] p-3 text-left">
+      <div className="relative h-[128px] min-h-[128px] w-full shrink-0 overflow-hidden rounded-t-[15px] bg-[#1b1c22] p-3 text-left">
         <div
           className="rounded-lg border border-white/[0.08] bg-[#252730] p-2.5 shadow-sm space-y-1.5"
           style={
@@ -107,7 +107,7 @@ export default function TemplateMiniPreview({ template }) {
 
   // Classic Embed Mini Preview
   return (
-    <div className="relative h-[126px] w-full overflow-hidden rounded-t-[15px] bg-[#1b1c22] p-3 text-left">
+    <div className="relative h-[128px] min-h-[128px] w-full shrink-0 overflow-hidden rounded-t-[15px] bg-[#1b1c22] p-3 text-left">
       {st.content && (
         <div className="mb-1 truncate text-[9px] text-zinc-300">{miniText(st.content)}</div>
       )}
@@ -152,6 +152,9 @@ export default function TemplateMiniPreview({ template }) {
             <span className="h-7 w-7 shrink-0 rounded-md border border-white/15 bg-white/10" />
           )}
         </div>
+        {st.image && (
+          <div className="mt-1.5 h-6 w-full rounded border border-white/10 bg-white/[0.06]" />
+        )}
       </div>
       {Array.isArray(st.buttons) && st.buttons.length > 0 && (
         <div className="mt-1 flex gap-1">
