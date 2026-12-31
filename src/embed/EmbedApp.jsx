@@ -783,9 +783,9 @@ export default function EmbedApp() {
 
               {/* Capsule Template Selector */}
               <div
-                className={`flex w-full sm:w-auto flex-wrap sm:flex-nowrap items-center justify-between gap-2 rounded-3xl sm:rounded-full border border-[#eff0f4] bg-white p-1.5 pl-2.5 sm:pl-3 ${SOFT_ELEVATION}`}
+                className={`flex w-full sm:w-auto max-w-full flex-wrap items-center justify-between gap-2 rounded-3xl lg:rounded-full border border-[#eff0f4] bg-white p-1.5 pl-2.5 sm:pl-3 ${SOFT_ELEVATION}`}
               >
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-0.5 pr-1">
+                <div className="flex flex-wrap items-center gap-0.5 pr-1">
                   {EMBED_PRESETS.map((p) => (
                     <button
                       key={p.id}
@@ -797,7 +797,7 @@ export default function EmbedApp() {
                           : 'text-[#5b5b74] hover:text-[#111111]'
                       }`}
                     >
-                      {p.label}
+                      {p.shortLabel || p.label}
                     </button>
                   ))}
                   <button

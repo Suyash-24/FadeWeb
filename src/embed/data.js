@@ -70,7 +70,15 @@ export const COMMAND_TARGETS = [
 ];
 
 export { ALL_TEMPLATES, TEMPLATE_CATEGORIES };
-const FEATURED_IDS = ['welcome-pro', 'welcome-v2-card', 'rules-panel', 'ticket-panel', 'changelog-v2-showcase'];
-export const EMBED_PRESETS = FEATURED_IDS
-  .map((id) => ALL_TEMPLATES.find((t) => t.id === id))
+const FEATURED_SPECS = [
+  { id: 'welcome-pro', shortLabel: 'Welcome' },
+  { id: 'welcome-v2-card', shortLabel: 'Card v2' },
+  { id: 'rules-panel', shortLabel: 'Rules' },
+  { id: 'ticket-panel', shortLabel: 'Tickets' },
+];
+export const EMBED_PRESETS = FEATURED_SPECS
+  .map(({ id, shortLabel }) => {
+    const found = ALL_TEMPLATES.find((t) => t.id === id);
+    return found ? { ...found, shortLabel } : null;
+  })
   .filter(Boolean);
