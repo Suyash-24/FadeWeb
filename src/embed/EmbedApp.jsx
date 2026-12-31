@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import DiscordPreview from './DiscordPreview';
+import TemplateMiniPreview from './TemplateMiniPreview';
 import {
   ALL_TEMPLATES,
   COLOR_SWATCHES,
@@ -1957,46 +1958,37 @@ export default function EmbedApp() {
                 </div>
               </div>
 
-              <div className="grid flex-1 grid-cols-1 gap-3 overflow-y-auto p-5 sm:grid-cols-2 lg:grid-cols-3 sm:p-6">
+              <div className="grid flex-1 grid-cols-1 gap-4 overflow-y-auto p-5 sm:grid-cols-2 lg:grid-cols-3 sm:p-6 bg-[#f7f7fa]">
                 {filteredTemplates.map((tpl) => {
                   const isActive = tpl.id === activePresetId;
+                  const metaLabel =
+                    tpl.state.mode === 'card'
+                      ? `V2 · ${tpl.state.blocks?.length || 0} BLOCKS`
+                      : `EMBED · ${tpl.state.fields?.length || 0} FIELDS`;
                   return (
                     <button
                       key={tpl.id}
                       type="button"
                       onClick={() => handleLoadTemplate(tpl)}
-                      className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition-all cursor-pointer ${
+                      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white text-left transition-all cursor-pointer ${
                         isActive
-                          ? 'border-[#e11d48] bg-[#fff5f7]'
-                          : 'border-[#ebecf2] bg-[#fafafc] hover:border-[#111111] hover:bg-white'
+                          ? 'border-[#111111] ring-2 ring-[#111111]/10'
+                          : 'border-[#e6e7ef] hover:border-[#111111] hover:shadow-[0_14px_30px_rgba(17,19,29,0.08)]'
                       }`}
                     >
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-medium text-[#5b5b74]">
-                            {tpl.category}
-                          </span>
-                          <span
-                            className={`rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-                              tpl.tag === 'Card v2'
-                                ? 'bg-[#e11d48]/12 text-[#be123c]'
-                                : 'bg-[#5865f2]/12 text-[#4752c4]'
-                            }`}
-                          >
-                            {tpl.tag}
-                          </span>
+                      <TemplateMiniPreview template={tpl} />
+                      <div className="flex items-center justify-between gap-2 border-t border-[#eff0f4] px-3.5 py-3">
+                        <div className="min-w-0">
+                          <div className="truncate text-[13.5px] font-semibold text-[#111111]">
+                            {tpl.label}
+                          </div>
+                          <div className="mt-0.5 truncate font-mono-tech text-[10px] uppercase tracking-[0.04em] text-[#71718a]">
+                            {metaLabel} · {tpl.category}
+                          </div>
                         </div>
-                        <div className="mt-2 text-[15px] font-semibold text-[#111111]">
-                          {tpl.label}
-                        </div>
-                      </div>
-                      <div className="mt-3 flex items-center justify-between text-[11.5px] font-medium text-[#5b5b74]">
-                        <span>
-                          {tpl.state.mode === 'card'
-                            ? `${tpl.state.blocks?.length || 0} blocks`
-                            : `${tpl.state.fields?.length || 0} fields`}
+                        <span className="shrink-0 text-[11.5px] font-medium text-[#5b5b74] group-hover:text-[#111111]">
+                          Load →
                         </span>
-                        <span className="text-[#111111]">Use →</span>
                       </div>
                     </button>
                   );
