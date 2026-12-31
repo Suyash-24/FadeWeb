@@ -1,6 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { ExternalLink, Moon, Sun } from 'lucide-react';
-import { normalizeHexColor, sanitizeEmbedUrlOrVar } from './scriptCodec';
+import { ExternalLink, Moon, ShieldAlert, Sun } from 'lucide-react';
+import {
+  countV2Components,
+  detectUnsafeMentions,
+  normalizeHexColor,
+  sanitizeEmbedUrlOrVar,
+} from './scriptCodec';
 
 function buildOrdinal(numStr) {
   const n = Number.parseInt(String(numStr).replace(/[^0-9]/g, ''), 10);
@@ -56,7 +61,7 @@ function resolveImgSrc(raw) {
 }
 
 const TOKEN_RE =
-  /(\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|\|\|[^|\n]+\|\||\*[^*\n]+\*|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|@[a-zA-Z0-9_.-]+|#[a-zA-Z0-9_-]+)/g;
+  /(\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|\|\|[^|\n]+\|\||\*[^*\n]+\*|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|<t:\d+(?::[a-zA-Z])?>|@[a-zA-Z0-9_.-]+|#[a-zA-Z0-9_-]+)/g;
 
 function renderInlineMarkdown(line, isLight) {
   const parts = line.split(TOKEN_RE);
@@ -112,6 +117,18 @@ function renderInlineMarkdown(line, isLight) {
         >
           {part.slice(1, -1)}
         </code>
+      );
+    }
+    if (/^<t:\d+(?::[a-zA-Z])?>$/.test(part)) {
+      return (
+        <span
+          key={idx}
+          className={`rounded px-1.5 py-0.5 text-[12px] ${
+            isLight ? 'bg-zinc-200/80 text-zinc-800' : 'bg-white/10 text-zinc-200'
+          }`}
+        >
+          2 years ago
+        </span>
       );
     }
     const linkMatch = part.match(/^\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)$/);
@@ -242,7 +259,6 @@ function DiscordMarkdown({ text, isLight }) {
   );
 }
 
-/** Groups Discord embed fields using 3-column inline wrapping rules. */
 function buildFieldRows(fields) {
   const rows = [];
   let current = [];
@@ -278,18 +294,22 @@ export default function DiscordPreview({
   const isLight = surface === 'light';
   const isCard = state.mode === 'card';
   const accent = normalizeHexColor(state.color, '#e11d48');
+  const hasAccentStripe = accent !== 'none';
 
   const res = (v) => resolvePreviewVariables(v, sample, resolveVars);
+
+  const mentionCheck = useMemo(() => detectUnsafeMentions(state), [state]);
+  const v2ComponentCount = useMemo(() => countV2Components(state), [state]);
 
   const content = isCard ? '' : res(state.content);
   const authorName = isCard ? '' : res(state.authorName);
   const authorIcon = isCard ? null : resolveImgSrc(state.authorIcon);
-  const title = res(state.title);
+  const title = isCard ? '' : res(state.title);
   const titleUrl = !isCard ? sanitizeEmbedUrlOrVar(state.url) : '';
-  const description = res(state.description);
-  const thumbSrc = resolveImgSrc(state.thumbnail);
-  const imageSrc = resolveImgSrc(state.image);
-  const footerText = res(state.footerText);
+  const description = isCard ? '' : res(state.description);
+  const thumbSrc = isCard ? null : resolveImgSrc(state.thumbnail);
+  const imageSrc = isCard ? null : resolveImgSrc(state.image);
+  const footerText = isCard ? '' : res(state.footerText);
   const footerIcon = isCard ? null : resolveImgSrc(state.footerIcon);
 
   const fieldRows = useMemo(
@@ -329,7 +349,7 @@ export default function DiscordPreview({
 
   return (
     <div className="flex flex-col">
-      {/* Soft Stage Window Header */}
+      {/* Stage Window Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#22232a] px-5 py-3.5 text-white">
         <div className="flex items-center gap-2.5">
           <div className="flex items-center gap-1.5 mr-1">
@@ -341,7 +361,7 @@ export default function DiscordPreview({
             #{sample.channel || 'welcome'}
           </span>
           <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
-            {isCard ? 'Card v2' : 'Embed'}
+            {isCard ? `Components v2 · ${v2ComponentCount}/40` : 'Classic Embed'}
           </span>
         </div>
 
@@ -392,6 +412,16 @@ export default function DiscordPreview({
         </div>
       </div>
 
+      {/* Security Guard Notice if mass/role pings exist */}
+      {mentionCheck.hasMention && (
+        <div className="flex items-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-5 py-2 text-[11.5px] text-amber-200">
+          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+          <span>
+            Contains <strong>{mentionCheck.tags.join(', ')}</strong> — Fade blocks mass/role pings unless executor holds Mention Everyone + Antinuke trust.
+          </span>
+        </div>
+      )}
+
       {/* Discord Message Surface */}
       <div className={`px-5 py-6 sm:px-6 transition-colors duration-200 ${canvasBg}`}>
         <div className="flex items-start gap-3.5">
@@ -412,180 +442,345 @@ export default function DiscordPreview({
               </span>
             </div>
 
-            {content && (
-              <div className="mt-1.5 text-[14px]">
-                <DiscordMarkdown text={content} isLight={isLight} />
-              </div>
-            )}
+            {/* COMPONENTS V2 CONTAINER PREVIEW */}
+            {isCard ? (
+              state.blocks?.length > 0 ? (
+                <div
+                  className={`mt-2 max-w-[540px] rounded-xl border p-4 shadow-sm space-y-3 ${cardSurface}`}
+                  style={
+                    hasAccentStripe
+                      ? {
+                          borderLeftWidth: '4px',
+                          borderLeftStyle: 'solid',
+                          borderLeftColor: accent,
+                        }
+                      : undefined
+                  }
+                >
+                  {state.blocks.map((blk, bIdx) => {
+                    if (!blk) return null;
 
-            {hasVisibleEmbed ? (
-              <div
-                className={`mt-2 max-w-[520px] border p-4 shadow-sm ${
-                  isCard ? 'rounded-2xl' : 'rounded-[6px]'
-                } ${cardSurface}`}
-                style={{
-                  borderLeftWidth: '4px',
-                  borderLeftStyle: 'solid',
-                  borderLeftColor: accent,
-                }}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="min-w-0 flex-1 space-y-2">
-                    {authorName && (
-                      <div className="flex items-center gap-2">
-                        {safeShowImg('author', authorIcon) && (
-                          <img
-                            src={authorIcon}
-                            alt=""
-                            onError={() => markBroken('author', authorIcon)}
-                            className="h-6 w-6 rounded-full object-cover"
-                          />
-                        )}
-                        <span className={`truncate text-[13px] font-semibold ${isLight ? 'text-zinc-950' : 'text-white'}`}>
-                          {authorName}
-                        </span>
-                      </div>
-                    )}
+                    if (blk.type === 'heading') {
+                      const headingTxt = res(blk.text);
+                      if (!headingTxt?.trim()) return null;
+                      return (
+                        <div key={blk.id || bIdx} className={`text-[15.5px] font-bold leading-snug ${isLight ? 'text-zinc-950' : 'text-white'}`}>
+                          {renderInlineMarkdown(headingTxt.replace(/^#{1,3}\s+/, ''), isLight)}
+                        </div>
+                      );
+                    }
 
-                    {title && (
-                      <div className={isCard ? 'border-b border-white/[0.08] pb-2' : ''}>
-                        {titleUrl ? (
-                          <a
-                            href={titleUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[15.5px] font-bold leading-snug text-[#00a8fc] hover:underline"
-                          >
-                            {title}
-                          </a>
-                        ) : (
-                          <div
-                            className={`text-[15.5px] font-bold leading-snug ${
-                              isLight ? 'text-zinc-950' : 'text-white'
-                            }`}
-                          >
-                            {title}
+                    if (blk.type === 'text') {
+                      const bodyTxt = res(blk.text);
+                      if (!bodyTxt?.trim()) return null;
+                      return (
+                        <div key={blk.id || bIdx} className="text-[13.5px]">
+                          <DiscordMarkdown text={bodyTxt} isLight={isLight} />
+                        </div>
+                      );
+                    }
+
+                    if (blk.type === 'separator') {
+                      return (
+                        <div key={blk.id || bIdx} className={blk.spacing === 'lg' ? 'py-2' : 'py-0.5'}>
+                          {blk.divider !== false && (
+                            <div className={`h-px w-full ${isLight ? 'bg-zinc-300/80' : 'bg-white/[0.10]'}`} />
+                          )}
+                        </div>
+                      );
+                    }
+
+                    if (blk.type === 'section') {
+                      const secTxt = res(blk.text);
+                      const secThumb = blk.accessoryType === 'thumb' ? resolveImgSrc(blk.thumbUrl) : null;
+                      const safeBtnUrl = blk.accessoryType === 'button' ? sanitizeEmbedUrlOrVar(blk.btnUrl) : '';
+                      const isSafeHref = safeBtnUrl && !safeBtnUrl.startsWith('{');
+                      return (
+                        <div key={blk.id || bIdx} className="flex items-start justify-between gap-4">
+                          <div className="min-w-0 flex-1 text-[13.5px]">
+                            <DiscordMarkdown text={secTxt || '\u200b'} isLight={isLight} />
+                          </div>
+                          {blk.accessoryType === 'thumb' && safeShowImg(`sec-${blk.id}`, secThumb) && (
+                            <img
+                              src={secThumb}
+                              alt=""
+                              onError={() => markBroken(`sec-${blk.id}`, secThumb)}
+                              className="h-16 w-16 shrink-0 rounded-xl border border-white/10 bg-black/20 object-cover"
+                            />
+                          )}
+                          {blk.accessoryType === 'button' && blk.btnLabel?.trim() && (
+                            <a
+                              href={isSafeHref ? safeBtnUrl : '#'}
+                              onClick={(ev) => {
+                                if (!isSafeHref) ev.preventDefault();
+                              }}
+                              target={isSafeHref ? '_blank' : undefined}
+                              rel="noopener noreferrer"
+                              className={`shrink-0 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+                                isLight
+                                  ? 'bg-[#e3e5e8] text-zinc-900 hover:bg-[#d1d5db]'
+                                  : 'bg-[#4e5058] text-white hover:bg-[#6d6f78]'
+                              }`}
+                            >
+                              <span>{res(blk.btnLabel)}</span>
+                              <ExternalLink className="h-3 w-3 opacity-80" />
+                            </a>
+                          )}
+                        </div>
+                      );
+                    }
+
+                    if (blk.type === 'gallery') {
+                      const imgs = (blk.items || []).map((u, idx) => ({
+                        key: `gal-${blk.id}-${idx}`,
+                        src: resolveImgSrc(u),
+                      })).filter((x) => safeShowImg(x.key, x.src));
+                      if (!imgs.length) return null;
+                      return (
+                        <div
+                          key={blk.id || bIdx}
+                          className={`grid gap-1.5 ${
+                            imgs.length === 1 ? 'grid-cols-1' : imgs.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3'
+                          }`}
+                        >
+                          {imgs.map((im) => (
+                            <img
+                              key={im.key}
+                              src={im.src}
+                              alt="Media item"
+                              onError={() => markBroken(im.key, im.src)}
+                              className="max-h-56 w-full rounded-lg border border-black/15 object-cover"
+                            />
+                          ))}
+                        </div>
+                      );
+                    }
+
+                    if (blk.type === 'row') {
+                      const rowBtns = (blk.buttons || []).filter((b) => b?.label?.trim());
+                      if (!rowBtns.length) return null;
+                      return (
+                        <div key={blk.id || bIdx} className="flex flex-wrap gap-2 pt-0.5">
+                          {rowBtns.map((b) => {
+                            const safeUrl = sanitizeEmbedUrlOrVar(b.url);
+                            const isSafeHref = safeUrl && !safeUrl.startsWith('{');
+                            return (
+                              <a
+                                key={b.id}
+                                href={isSafeHref ? safeUrl : '#'}
+                                onClick={(ev) => {
+                                  if (!isSafeHref) ev.preventDefault();
+                                }}
+                                target={isSafeHref ? '_blank' : undefined}
+                                rel="noopener noreferrer"
+                                className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
+                                  isLight
+                                    ? 'bg-[#e3e5e8] text-zinc-900 hover:bg-[#d1d5db]'
+                                    : 'bg-[#4e5058] text-white hover:bg-[#6d6f78]'
+                                }`}
+                              >
+                                <span>{res(b.label) || 'Button'}</span>
+                                <ExternalLink className="h-3 w-3 opacity-80" />
+                              </a>
+                            );
+                          })}
+                        </div>
+                      );
+                    }
+
+                    return null;
+                  })}
+                </div>
+              ) : (
+                <div
+                  className={`mt-2 max-w-[520px] rounded-xl border border-dashed px-4 py-8 text-center text-[13px] ${
+                    isLight ? 'border-zinc-300 text-zinc-500' : 'border-white/15 text-zinc-400'
+                  }`}
+                >
+                  Add a Components v2 block on the left to watch your card build live.
+                </div>
+              )
+            ) : (
+              /* CLASSIC DISCORD EMBED PREVIEW */
+              <>
+                {content && (
+                  <div className="mt-1.5 text-[14px]">
+                    <DiscordMarkdown text={content} isLight={isLight} />
+                  </div>
+                )}
+
+                {hasVisibleEmbed ? (
+                  <div
+                    className={`mt-2 max-w-[520px] rounded-[6px] border p-4 shadow-sm ${cardSurface}`}
+                    style={
+                      hasAccentStripe
+                        ? {
+                            borderLeftWidth: '4px',
+                            borderLeftStyle: 'solid',
+                            borderLeftColor: accent,
+                          }
+                        : undefined
+                    }
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0 flex-1 space-y-2">
+                        {authorName && (
+                          <div className="flex items-center gap-2">
+                            {safeShowImg('author', authorIcon) && (
+                              <img
+                                src={authorIcon}
+                                alt=""
+                                onError={() => markBroken('author', authorIcon)}
+                                className="h-6 w-6 rounded-full object-cover"
+                              />
+                            )}
+                            <span className={`truncate text-[13px] font-semibold ${isLight ? 'text-zinc-950' : 'text-white'}`}>
+                              {authorName}
+                            </span>
                           </div>
                         )}
-                      </div>
-                    )}
 
-                    {description && (
-                      <div className="text-[13.5px]">
-                        <DiscordMarkdown text={description} isLight={isLight} />
-                      </div>
-                    )}
+                        {title && (
+                          <div>
+                            {titleUrl ? (
+                              <a
+                                href={titleUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[15.5px] font-bold leading-snug text-[#00a8fc] hover:underline"
+                              >
+                                {title}
+                              </a>
+                            ) : (
+                              <div
+                                className={`text-[15.5px] font-bold leading-snug ${
+                                  isLight ? 'text-zinc-950' : 'text-white'
+                                }`}
+                              >
+                                {title}
+                              </div>
+                            )}
+                          </div>
+                        )}
 
-                    {fieldRows.length > 0 && (
-                      <div className="space-y-2.5 pt-1">
-                        {fieldRows.map((row, ri) => (
-                          <div
-                            key={ri}
-                            className="grid gap-3"
-                            style={{
-                              gridTemplateColumns:
-                                row.length === 1
-                                  ? 'minmax(0, 1fr)'
-                                  : `repeat(${row.length}, minmax(0, 1fr))`,
-                            }}
-                          >
-                            {row.map((f) => (
-                              <div key={f.id} className="min-w-0">
-                                <div
-                                  className={`mb-0.5 truncate text-[13px] font-semibold ${
-                                    isLight ? 'text-zinc-950' : 'text-white'
-                                  }`}
-                                >
-                                  {res(f.name)}
-                                </div>
-                                <div className="text-[13px]">
-                                  <DiscordMarkdown text={res(f.value)} isLight={isLight} />
-                                </div>
+                        {description && (
+                          <div className="text-[13.5px]">
+                            <DiscordMarkdown text={description} isLight={isLight} />
+                          </div>
+                        )}
+
+                        {fieldRows.length > 0 && (
+                          <div className="space-y-2.5 pt-1">
+                            {fieldRows.map((row, ri) => (
+                              <div
+                                key={ri}
+                                className="grid gap-3"
+                                style={{
+                                  gridTemplateColumns:
+                                    row.length === 1
+                                      ? 'minmax(0, 1fr)'
+                                      : `repeat(${row.length}, minmax(0, 1fr))`,
+                                }}
+                              >
+                                {row.map((f) => (
+                                  <div key={f.id} className="min-w-0">
+                                    <div
+                                      className={`mb-0.5 truncate text-[13px] font-semibold ${
+                                        isLight ? 'text-zinc-950' : 'text-white'
+                                      }`}
+                                    >
+                                      {res(f.name)}
+                                    </div>
+                                    <div className="text-[13px]">
+                                      <DiscordMarkdown text={res(f.value)} isLight={isLight} />
+                                    </div>
+                                  </div>
+                                ))}
                               </div>
                             ))}
                           </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {safeShowImg('image', imageSrc) && (
-                      <div className="pt-1.5">
-                        <img
-                          src={imageSrc}
-                          alt="Embed visual"
-                          onError={() => markBroken('image', imageSrc)}
-                          className="max-h-[260px] w-full rounded-lg border border-black/15 object-cover"
-                        />
-                      </div>
-                    )}
-
-                    {(footerText || (!isCard && state.timestamp)) && (
-                      <div
-                        className={`flex items-center gap-2 pt-1.5 text-[11.5px] ${
-                          isCard ? 'border-t border-white/[0.08]' : ''
-                        } ${isLight ? 'text-zinc-500' : 'text-[#949ba4]'}`}
-                      >
-                        {safeShowImg('footer', footerIcon) && (
-                          <img
-                            src={footerIcon}
-                            alt=""
-                            onError={() => markBroken('footer', footerIcon)}
-                            className="h-5 w-5 rounded-full object-cover"
-                          />
                         )}
-                        {footerText && <span>{footerText}</span>}
-                        {footerText && !isCard && state.timestamp && <span>•</span>}
-                        {!isCard && state.timestamp && <span>Today at {nowLabel}</span>}
+
+                        {safeShowImg('image', imageSrc) && (
+                          <div className="pt-1.5">
+                            <img
+                              src={imageSrc}
+                              alt="Embed visual"
+                              onError={() => markBroken('image', imageSrc)}
+                              className="max-h-[260px] w-full rounded-lg border border-black/15 object-cover"
+                            />
+                          </div>
+                        )}
+
+                        {(footerText || state.timestamp) && (
+                          <div
+                            className={`flex items-center gap-2 pt-1.5 text-[11.5px] ${
+                              isLight ? 'text-zinc-500' : 'text-[#949ba4]'
+                            }`}
+                          >
+                            {safeShowImg('footer', footerIcon) && (
+                              <img
+                                src={footerIcon}
+                                alt=""
+                                onError={() => markBroken('footer', footerIcon)}
+                                className="h-5 w-5 rounded-full object-cover"
+                              />
+                            )}
+                            {footerText && <span>{footerText}</span>}
+                            {footerText && state.timestamp && <span>•</span>}
+                            {state.timestamp && <span>Today at {nowLabel}</span>}
+                          </div>
+                        )}
                       </div>
-                    )}
+
+                      {safeShowImg('thumb', thumbSrc) && (
+                        <img
+                          src={thumbSrc}
+                          alt=""
+                          onError={() => markBroken('thumb', thumbSrc)}
+                          className="h-[72px] w-[72px] shrink-0 rounded-xl border border-white/10 bg-black/20 object-cover p-1"
+                        />
+                      )}
+                    </div>
                   </div>
+                ) : !content ? (
+                  <div
+                    className={`mt-2 max-w-[520px] rounded-xl border border-dashed px-4 py-8 text-center text-[13px] ${
+                      isLight ? 'border-zinc-300 text-zinc-500' : 'border-white/15 text-zinc-400'
+                    }`}
+                  >
+                    Start typing on the left to watch your message come alive here.
+                  </div>
+                ) : null}
 
-                  {safeShowImg('thumb', thumbSrc) && (
-                    <img
-                      src={thumbSrc}
-                      alt=""
-                      onError={() => markBroken('thumb', thumbSrc)}
-                      className="h-[72px] w-[72px] shrink-0 rounded-xl border border-white/10 bg-black/20 object-cover p-1"
-                    />
-                  )}
-                </div>
-              </div>
-            ) : !content ? (
-              <div
-                className={`mt-2 max-w-[520px] rounded-xl border border-dashed px-4 py-8 text-center text-[13px] ${
-                  isLight ? 'border-zinc-300 text-zinc-500' : 'border-white/15 text-zinc-400'
-                }`}
-              >
-                Start typing on the left to watch your message come alive here.
-              </div>
-            ) : null}
-
-            {state.buttons?.length > 0 && (
-              <div className="mt-2.5 flex max-w-[520px] flex-wrap gap-2">
-                {state.buttons.map((b) => {
-                  const safeUrl = sanitizeEmbedUrlOrVar(b.url);
-                  const isSafeHref = safeUrl && !safeUrl.startsWith('{');
-                  return (
-                    <a
-                      key={b.id}
-                      href={isSafeHref ? safeUrl : '#'}
-                      onClick={(ev) => {
-                        if (!isSafeHref) ev.preventDefault();
-                      }}
-                      target={isSafeHref ? '_blank' : undefined}
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-                        isLight
-                          ? 'bg-[#e3e5e8] text-zinc-900 hover:bg-[#d1d5db]'
-                          : 'bg-[#4e5058] text-white hover:bg-[#6d6f78]'
-                      }`}
-                    >
-                      <span>{res(b.label) || 'Button'}</span>
-                      <ExternalLink className="h-3 w-3 opacity-80" />
-                    </a>
-                  );
-                })}
-              </div>
+                {state.buttons?.length > 0 && (
+                  <div className="mt-2.5 flex max-w-[520px] flex-wrap gap-2">
+                    {state.buttons.map((b) => {
+                      const safeUrl = sanitizeEmbedUrlOrVar(b.url);
+                      const isSafeHref = safeUrl && !safeUrl.startsWith('{');
+                      return (
+                        <a
+                          key={b.id}
+                          href={isSafeHref ? safeUrl : '#'}
+                          onClick={(ev) => {
+                            if (!isSafeHref) ev.preventDefault();
+                          }}
+                          target={isSafeHref ? '_blank' : undefined}
+                          rel="noopener noreferrer"
+                          className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                            isLight
+                              ? 'bg-[#e3e5e8] text-zinc-900 hover:bg-[#d1d5db]'
+                              : 'bg-[#4e5058] text-white hover:bg-[#6d6f78]'
+                          }`}
+                        >
+                          <span>{res(b.label) || 'Button'}</span>
+                          <ExternalLink className="h-3 w-3 opacity-80" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
             )}
           </div>
         </div>

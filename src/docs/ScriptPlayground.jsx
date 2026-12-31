@@ -423,10 +423,10 @@ export default function ScriptPlayground({ onCopy, defaultPresetId = 'welcome-em
             <span>Copy f!ce</span>
           </button>
           <a
-            href="embed"
+            href="builder"
             className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-[#e11d48]/40 bg-[#e11d48]/15 px-3 py-1.5 font-mono-tech text-[11px] text-[#fecdd3] hover:bg-[#e11d48]/25 hover:text-white transition-colors"
           >
-            <span>Open Full /embed Studio</span>
+            <span>Open Full /builder Studio</span>
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>

@@ -41,6 +41,7 @@ export default defineConfig({
         changelog: resolve(import.meta.dirname, 'src/changelog.html'),
         legal: resolve(import.meta.dirname, 'src/legal.html'),
         embed: resolve(import.meta.dirname, 'src/embed.html'),
+        builder: resolve(import.meta.dirname, 'src/builder.html'),
         developers: resolve(import.meta.dirname, 'src/developers.html'),
         team: resolve(import.meta.dirname, 'src/team.html'),
         notfound: resolve(import.meta.dirname, 'src/404.html'),

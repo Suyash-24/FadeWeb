@@ -35,7 +35,7 @@ const NAV_LINKS = [
   // { label: 'Pricing', href: '/#plans' },
   { label: 'FAQ', href: 'faq' },
   { label: 'Docs', href: 'docs', active: true },
-  { label: 'Embed', href: 'embed' },
+  { label: 'Builder', href: 'builder' },
   { label: 'Team', href: 'developers' },
 ];
 
