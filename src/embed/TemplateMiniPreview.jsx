@@ -8,7 +8,7 @@ function miniText(raw) {
     .replace(/\{ordinal\}/gi, '1,402nd')
     .replace(/\{count\}/gi, '1,402')
     .replace(/\{id\}/gi, '115794102')
-    .replace(/\{author(\.name)?\}/gi, 'Suyash')
+    .replace(/\{author(\.name)?\}/gi, 'Billy')
     .replace(/\{channel\}/gi, '#welcome')
     .replace(/<t:\{created\}:R>/gi, '2y ago')
     .replace(/[*_`>#~|]/g, '')
